@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="author" content="RNA4219">
-<title>発想ミキサー｜Creative Hallucinations Lite</title>
+<title>発想ミキサー｜例文を使った解説教材・AI推論なし</title>
+<meta name="description" content="用意した例文で仮説の比べ方を学ぶ教材です。拡散言語モデルやその他のAIは実行しません。">
 <style>
 :root{--ink:#122f34;--sea:#006b60;--hot:#ab4623;--rule:#c6d1c9;--page:#f6f5ed;--mint:#dcefe5;--peach:#fae5d5;--paper:#fffefa;--muted:#4e655f}
 *{box-sizing:border-box}
@@ -29,9 +30,10 @@ button{font-weight:650;line-height:1.6}button:hover{border-color:var(--sea);back
 button.primary{background:var(--sea);border-color:var(--sea);color:#fff}button.primary:hover{background:#004c46}
 button:disabled{cursor:default;opacity:.45}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #db783c;outline-offset:3px}
-nav{display:flex;gap:25px;border-bottom:1px solid var(--rule);margin-bottom:22px}
-nav button{padding:12px 2px;border:0;border-radius:0;background:none;color:var(--muted);border-bottom:3px solid transparent}
-nav button[aria-pressed=true]{border-color:var(--sea);color:var(--sea)}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
+nav button[aria-pressed=true]{border-color:var(--sea);background:var(--sea);color:white}
+#scope{max-width:70ch;margin-top:6px}
+#scope strong{display:block;color:var(--hot);margin:0 0 6px}
 .controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:14px 0}
 label{font-size:13px;font-weight:bold}label.grow{flex:1 1 260px}
 label input,label select{display:block;margin-top:4px;width:100%;font-size:15px;font-weight:500;height:46px}
@@ -75,8 +77,8 @@ li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 1
 <header><div class="brand"><span class="mark"></span>CREATIVE HALLUCINATIONS / LITE</div><a href="#terms">RNA4219 · MITNC</a></header>
 <main>
 <div class="hero">
- <div><div class="eyebrow">IDEA MIXER　/　01</div><h1>発想ミキサー</h1>
- <p>遠い分野の仕組みを借りて、試せる仮説をひとつ作ろう。<br>片方を外してみると、何が残るだろう？</p></div>
+ <div><div class="eyebrow">論文の解説教材　/　AI推論なし</div><h1>発想ミキサー</h1>
+ <p id="scope"><strong>このページでは拡散言語モデル（Diffusion）も、ほかのAIも動きません。</strong>用意した例文を組み合わせて、仮説の比べ方を学べます。論文の実験で得た生成結果は表示しません。外部のAIを使う場合は、指示文と返答を手動でコピーします。</p></div>
  <svg viewBox="0 0 260 142" aria-hidden="true" fill="none">
  <g stroke="#b6c7bd" stroke-dasharray="2 5"><path d="M0 71h260M130 0v142M19 20l222 102M19 122L241 20"/></g>
  <g stroke-width="1.8"><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(-21 130 71)" stroke="#006b60"/><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(21 130 71)" stroke="#c15a2a"/></g>
@@ -85,12 +87,13 @@ li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 1
  </svg>
 </div>
 <noscript>このツールを動かすにはブラウザのJavaScriptを有効にしてください。</noscript>
-<nav aria-label="生成方法"><button id="toyTab" aria-pressed="true" aria-controls="toy">すぐに試す</button><button id="aiTab" aria-pressed="false" aria-controls="ai">手持ちのAIで作る</button></nav>
-<section id="toy">
+<nav aria-label="教材の使い方"><button id="toyTab" aria-pressed="false" aria-controls="toy">内蔵例文を選ぶ</button><button id="aiTab" aria-pressed="false" aria-controls="ai">外部AI用の指示文を作る</button></nav>
+<section id="toy" hidden>
+ <p class="hint">教材用の6つのお題と8種類の仕組みから抽選します。シード値は例文の抽選順を決める番号です。</p>
  <form id="settings" class="controls">
   <label class="grow">お題<select id="topic"><option value="auto">自動で選ぶ</option></select></label>
   <label>シード値<input id="seed" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" required value="4219"></label>
-  <button type="submit">この条件で作る</button><button id="next" type="button" class="primary">もう一案 ↗</button>
+  <button type="submit">この条件で抽選</button><button id="next" type="button" class="primary">再抽選</button>
  </form>
  <p id="seedMsg" role="alert" class="status"></p>
  <div class="row bar"><h2 id="brief"></h2><span class="dim" id="counts"></span></div>
@@ -101,7 +104,7 @@ li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 1
    <h3 id="pair1"></h3><p id="rel1" class="relation"></p><p class="action" id="act1"></p></article>
  </div>
  <section class="result" aria-label="比較条件">
-  <div class="row"><span class="eyebrow">未検証の仮説　/　操作を切り替える</span>
+  <div class="row"><span class="eyebrow">内蔵例文　/　未検証の仮説</span>
    <div class="line" id="arms"><button data-arm="0">基準</button><button data-arm="1">A だけ</button><button data-arm="2">B だけ</button><button data-arm="3">A ＋ B</button></div>
   </div>
   <h2 id="idea" aria-live="polite"></h2><p id="test"></p><small id="contrast"></small>
@@ -388,10 +391,12 @@ $('next').onclick=()=>{
 $('topic').onchange=generate;
 for(const i of [0,1]) $('swap'+i).onclick=()=>{rotate(run,i);arm=3;render();};
 for(const b of $('arms').querySelectorAll('button')) b.onclick=()=>{arm=+b.dataset.arm;render();};
-$('save').onclick=()=>download('mixer-'+run.seed,{mode:'rules',run,view:describe(run,arm),conditions:[0,1,2,3].map(i=>describe(run,i).sentence),status:'未検証。誤文は意図的に加えた例。'});
+$('save').onclick=()=>download('mixer-'+run.seed,{mode:'rules',run,view:describe(run,arm),conditions:[0,1,2,3].map(i=>describe(run,i).sentence),status:'教材用の内蔵例文を抽選。AI推論なし。効果は未検証。誤文は意図的に加えた例。'});
 function switchMethod(ai){
  $('toy').hidden=ai;$('ai').hidden=!ai;
  $('toyTab').setAttribute('aria-pressed',String(!ai));$('aiTab').setAttribute('aria-pressed',String(ai));
+ if(!ai && !run) generate();
+ if(ai && !$('custom').value.trim()) draw();
 }
 $('toyTab').onclick=()=>switchMethod(false);$('aiTab').onclick=()=>switchMethod(true);
 function invalidate(){
@@ -428,14 +433,13 @@ let lastPrompt='';
 $('saveAI').onclick=()=>{
  if(!batch || !$('answer').value.trim()){say('saveMsg','次のAIが返した仮説を貼り付けてください。');return;}
  say('saveMsg','');
- download('mixer-ai',{mode:'manual',topic:$('custom').value.trim(),prompt1:$('prompt1').value,batch,prompt2:$('prompt2').value,hypotheses:$('answer').value,status:'未検証'});
+ download('mixer-ai',{mode:'manual',topic:$('custom').value.trim(),prompt1:$('prompt1').value,batch,prompt2:$('prompt2').value,hypotheses:$('answer').value,status:'利用者が入力した仮説。ページ内のAI推論なし。内容は未検証。'});
 };
 for(const b of document.querySelectorAll('[data-copy]')) b.onclick=async()=>{
  const el=$(b.dataset.copy);
  try{await navigator.clipboard.writeText(el.value);say(el.id+'Msg','　コピーしました。');}
  catch{el.focus();el.select();say(el.id+'Msg','　選択した文を手動でコピーしてください。');}
 };
-generate();draw();
 </script>
 </body>
 </html>
