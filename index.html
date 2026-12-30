@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="author" content="RNA4219">
 <title>発想ミキサー｜Creative Hallucinations</title>
-<meta name="description" content="AIの嘘は、自由な想像である。誤りを訂正しても、どんな着想が残るだろうか。論文『ハルシネーションの創造的利用』の解説教材。内蔵例文で案を比べたり、外部AIに渡す指示文を作ったりできます。">
+<meta name="description" content="AIの嘘は、自由な想像である。誤りを訂正しても、どんな着想が残るだろうか。論文『ハルシネーションの創造的利用』の解説教材。インム新説調査隊の寸劇で、史料と想像の境目を探ります。">
 <style>
 :root{--ink:#122f34;--sea:#006b60;--hot:#ab4623;--rule:#c6d1c9;--page:#f6f5ed;--mint:#dcefe5;--peach:#fae5d5;--paper:#fffefa;--muted:#4e655f}
 *{box-sizing:border-box}
@@ -79,10 +79,83 @@ textarea[readonly]{background:#f1f5ef}
  input,textarea,label input,label select{font-size:16px}.controls button{padding:9px 11px}
  .result .row{align-items:start}.row{gap:8px}article h3{font-size:20px}
 }
+/* 調査隊の舞台。本文と実験フォームの配色はそのまま。 */
+header{padding:15px 0}.hero{padding:20px 0 6px}.hero h1{margin:4px 0 10px}.hero .question{margin-top:8px}
+nav{margin:18px 0 15px;gap:8px}
+#show{--night:#161627;--violet:#242239;--neon:#ffdf60;--pale:#c8c7df;--pink:#ff99af}
+.theatre{color:#fff;background:var(--night);border-radius:16px;overflow:hidden;box-shadow:0 6px 0 #1415291a}
+.theatre button{background:transparent;border-color:#716e89;color:white;font-size:13px;padding:7px 11px}
+.theatre button:hover{background:#ffffff17;border-color:white}
+.theatre button:focus-visible,.theatre a:focus-visible{outline-color:#ff9b48;outline-offset:2px}
+.mast,.marquee,.transport{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.mast{padding:12px 21px;border-bottom:1px solid #48435e}
+.broadcast{font-size:12px;font-weight:900;background:var(--neon);color:var(--night);padding:2px 7px;transform:rotate(-4deg)}
+#showName{font-size:clamp(20px,2.2vw,26px);letter-spacing:.08em;transform:skewX(-7deg);font-weight:900}
+#grass{color:#9af2b9;min-width:44px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 245px}
+.player{min-width:0;position:relative;background:radial-gradient(ellipse at top left,#354266 0,transparent 68%),repeating-linear-gradient(0deg,#191933 0 2px,#1c1c36 2px 4px)}
+#ticker{height:46px;overflow:hidden;position:relative;background:#0b0c1d55;pointer-events:none}
+#ticker span{position:absolute;left:100%;white-space:nowrap;color:#fff;font-size:15px;font-weight:900;line-height:22px;text-shadow:1px 2px 1px black;animation:fly 8s linear both;top:0}
+#ticker span:nth-child(even){color:var(--neon);top:22px}
+#ticker .myGrass{color:#93ffa6;font-size:20px}
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 1100px))}}
+@media(prefers-reduced-motion:reduce){
+ #ticker{display:flex;gap:3px 14px;flex-wrap:wrap;justify-content:center;align-content:center}
+ #ticker span{position:static;animation:none;font-size:13px}
+}
+.scene{padding:16px 22px 20px}
+#show :is(#punch,#credit,#correction,#checkPlan):empty{display:none}
+.reel,.playlist>.row,.marquee{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:.045em}
+.reel{color:var(--neon)}
+#caseArms{gap:4px}#caseArms button{font-size:12px;padding:6px 9px}
+#caseArms button[aria-pressed=true]{color:var(--night);background:#f6f6ff;border-color:#f6f6ff}
+#question{font-size:clamp(21px,2vw,27px);line-height:1.5;margin:12px 0 16px;text-wrap:pretty;letter-spacing:.01em}
+#clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;position:relative}
+.slip{--accent:#a23723;isolation:isolate;position:relative;overflow:hidden;color:#14182a;background:#fff4dd;border-radius:7px;padding:12px 15px 16px}
+.slip.first{--accent:#00695e;background:#e5f6ee}
+.slip .row{gap:4px}.slip b,.slip a{font-size:12px;color:var(--accent);line-height:1.6}
+.slip b{letter-spacing:.09em}.slip strong{display:block;font-size:18px;margin:7px 0 3px;line-height:1.4}
+.slip p{font-size:14px;line-height:1.72}.slip i{position:absolute;z-index:-1;right:0;bottom:-20px;transform:rotate(-11deg);font:900 108px/1 serif;color:var(--accent);opacity:.08}
+.slip.missing{background:#24253a;border:1px dashed #999ab9;color:white}.slip.missing b,.slip.missing p{color:var(--pale)}
+#scriptLines{white-space:pre-line;font-size:clamp(15px,1.6vw,18px);line-height:1.9}
+#punch{font-size:clamp(20px,2.3vw,28px);font-weight:900;color:var(--neon);line-height:1.55;margin-top:12px}
+#review p{line-height:1.75}.salvage{background:#e5f6ee;color:#142c2f;padding:12px 16px;margin:12px 0;border-radius:7px}
+.salvage b{font-size:13px;color:#00675a}.salvage p{font-weight:650}
+#credit{display:block;color:var(--pale);font-size:12px;margin-top:8px}
+.transport{margin-top:18px}.transport .go,.transport .go:hover{background:var(--neon);color:#17142b;border:1px solid #ffdf60;font-size:15px;padding:9px 18px;box-shadow:0 3px #be8425}
+.transport .go:hover{background:#ffefaa}
+#caseSave{color:var(--pale);border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.playlist{background:var(--violet);min-width:0;border-left:1px solid #494763}
+.playlist>.row{padding:13px 16px;color:var(--pale)}
+#chapters{display:grid;gap:1px}#chapters button{min-width:0;display:flex;align-items:center;text-align:left;gap:11px;border:0;border-radius:0;padding:10px 14px}
+#chapters button[aria-pressed=true]{background:#413c54;box-shadow:inset 4px 0 var(--neon);color:var(--neon)}
+#chapters button:focus-visible{outline-offset:-4px}
+#chapters b{display:block;font-size:15px}#chapters small{display:block;font:11px/1.65 ui-monospace,monospace;color:var(--pale)}
+#chapters i{display:grid;place-items:center;flex:none;font:900 20px/1 serif;width:38px;height:38px;border-radius:5px;color:var(--night);background:#a0e4d0}
+#chapters button:nth-child(even) i{background:#ffb8c2}#chapters button:nth-child(3) i{background:#f2d89c}
+.theatre #grass:disabled{opacity:.5;cursor:default}.marquee{color:var(--pale);border-top:1px solid #48435e;padding:10px 20px;font-weight:400;letter-spacing:0}
+.fieldnotes{font-size:14px}.theatre+.fieldnotes{margin-top:16px;border-top:0}
+@media(max-width:900px){
+ .studio{grid-template-columns:minmax(0,1fr)}.playlist{border-left:0;border-top:1px solid #494763}
+ #chapters{grid-template-columns:repeat(5,minmax(0,1fr))}#chapters i,.playlist>.row{display:none}#chapters button{padding:9px 4px;justify-content:center;text-align:center}#chapters button[aria-pressed=true]{box-shadow:inset 0 3px var(--neon)}
+ #chapters b{font-size:13px}#chapters small{font-size:10px}
+}
+@media(max-width:680px){
+ .hero{padding:16px 0 4px}.hero h1{margin:4px 0 8px}.lead{font-size:14px;line-height:1.65}.hero .question{margin-top:8px;font-size:15px}
+ nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}nav button{padding:8px 4px;font-size:12px;line-height:1.5;text-wrap:balance}
+ .mast,.scene,.marquee{padding:12px}.mast{gap:6px}.mast .line{gap:5px}#showName{font-size:17px;letter-spacing:.025em}.broadcast{font-size:10px;padding:2px 4px}
+ .mast button{font-size:12px;padding:7px 8px}#grass{min-width:34px}
+ #question{font-size:19px;margin:10px 0}.scene>.row{gap:6px}#clues{grid-template-columns:1fr;gap:8px}
+ .slip{padding:10px 13px}.slip strong{font-size:16px;margin:3px 0}.slip p{line-height:1.55}.slip.missing p{display:none}
+ .transport{gap:8px;margin:14px 0 4px}.transport .go{padding:9px 13px;font-size:14px}
+ #chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px}
+ #chapters button{border:1px solid #676480;border-radius:5px;flex:1 0 auto;padding:8px 7px}#chapters button[aria-pressed=true]{box-shadow:none;border-color:var(--neon)}#chapters small{display:none}
+ .marquee{gap:2px 12px;font-size:11px}
+}
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark"></span>CREATIVE HALLUCINATIONS</div><a href="#terms">RNA4219 · MITNC</a></header>
+<header><div class="brand"><span class="mark"></span>CREATIVE HALLUCINATIONS</div><div class="line"><a href="paper.pdf">論文（PDF）</a><a href="#terms">RNA4219 · MITNC</a></div></header>
 <main>
 <div class="hero">
  <div>
@@ -99,7 +172,65 @@ textarea[readonly]{background:#f1f5ef}
  </svg>
 </div>
 <noscript>このツールを動かすにはブラウザのJavaScriptを有効にしてください。</noscript>
-<nav aria-label="教材の使い方"><button id="toyTab" aria-pressed="false" aria-controls="toy">内蔵例文で試す</button><button id="aiTab" aria-pressed="false" aria-controls="ai">外部AIで発想する</button></nav>
+<nav aria-label="教材の使い方">
+ <button id="showTab" aria-pressed="true" aria-controls="show">インム新説調査隊</button>
+ <button id="toyTab" aria-pressed="false" aria-controls="toy">内蔵例文で試す</button>
+ <button id="aiTab" aria-pressed="false" aria-controls="ai">外部AIで発想する</button>
+</nav>
+<section id="show" aria-labelledby="showName">
+ <div class="theatre">
+  <div class="mast">
+   <div class="line"><span class="broadcast">例のアレ</span><h2 id="showName">真夏の夜の仮説</h2></div>
+   <div class="line"><button id="barrage" aria-pressed="true" aria-controls="ticker">コメント ON</button><button id="grass" aria-label="草を流す">草</button></div>
+  </div>
+  <div class="studio">
+   <div class="player">
+    <div id="ticker" aria-hidden="true"></div>
+    <div class="scene" id="scene">
+     <div class="row">
+      <b class="reel" id="episode"></b>
+      <div class="line" role="group" id="caseArms" aria-label="見せる手がかり">
+       <button data-mask="0">名前だけ</button><button data-mask="1">A だけ</button><button data-mask="2">B だけ</button><button data-mask="3" aria-pressed="true">A ＋ B</button>
+      </div>
+     </div>
+     <div aria-live="polite" aria-atomic="true" id="caseBody">
+      <h3 id="question"></h3>
+      <div id="clues">
+       <div class="slip first"><div class="row"><b>断片 A</b><a id="source0" target="_blank" rel="noopener noreferrer"></a></div><strong id="name0"></strong><p id="clue0"></p><i id="mark0" aria-hidden="true"></i></div>
+       <div class="slip last"><div class="row"><b>断片 B</b><a id="source1" target="_blank" rel="noopener noreferrer"></a></div><strong id="name1"></strong><p id="clue1"></p><i id="mark1" aria-hidden="true"></i></div>
+      </div>
+      <div id="report" hidden>
+       <p id="scriptLines"></p><p id="punch"></p>
+      </div>
+      <div id="review" hidden>
+       <p id="correction"></p><div class="salvage"><b>それでも残った着想</b><p id="survivor"></p></div><p id="checkPlan"></p><small id="credit"></small>
+      </div>
+     </div>
+     <div class="transport">
+      <div class="line"><button id="backCase">← 戻る</button><button id="proceed" class="go">▶ 新説を唱える</button></div>
+      <button id="toLibrary" hidden>図書室で検証する →</button>
+      <button id="caseSave" hidden>調査記録 ↓ JSON</button>
+     </div>
+    </div>
+   </div>
+   <aside class="playlist" aria-label="調査するお題を選ぶ">
+    <div class="row"><b>調査リスト</b><span>全5話</span></div>
+    <div id="chapters"></div>
+   </aside>
+  </div>
+  <div class="marquee"><span>インム新説調査隊　／　コメントは演出です</span><span>教材用の創作・AI推論なし</span></div>
+ </div>
+ <details class="fieldnotes"><summary>自分の新説を書く <small>（端末内のみ）</small></summary>
+  <p class="dim" id="memoLabel"></p>
+  <textarea id="memo" maxlength="3000" rows="3" aria-label="自分の新説" placeholder="君、どこから話を盛った？　前提を一つ消しても残るアイデアを書いてみよう。"></textarea>
+  <div class="row"><small>メモはお題と条件ごとに別々です。再読み込みで消えます。</small><button id="noteSave">メモと調査記録 ↓ JSON</button></div>
+ </details>
+ <details class="fieldnotes"><summary>調査のしかたと、論文との違い</summary>
+  <p>二つの名前はそのままに、AとBの説明を出したり伏せたりできます。まず自分で一案考えてから「新説を唱える」を押してください。次に「査読」で、どの前提を勝手に足したか確かめます。</p>
+  <p>新説・台詞・コメント・査読はすべて書き下ろした作例です。史料の要約には出典へのリンクがあります。画面内の「査読」は寸劇で、論文の査読結果を表すものではありません。</p>
+  <p>切り替えても、一度見た手がかりは記憶に残ります。発案への寄与を調べるなら、初見の人を無作為に四群に分け、各人に一条件だけを見せて、条件を伏せて採点します。コメントや作例は発案前に見せません。</p>
+ </details>
+</section>
 <section id="toy" hidden>
  <form id="settings" class="controls">
   <label class="grow">お題<select id="topic"><option value="auto">自動で選ぶ</option></select></label>
@@ -279,6 +410,133 @@ const briefs = [
  ["写真整理で、目的の一枚を探す時間を短くする","写真を撮影順に一枚ずつ表示する","指定の写真を選ぶまでの所要時間","異なる参加者に同じ写真集から同じ一枚を探してもらい、誤選択も記録する",[
   "別の日に切り替わる箇所に空白を入れる","写真に撮影場所の短い記号を付ける","撮影場所が変わった瞬間に印を出す","最初に全写真の縮小一覧を見せる","写真を十枚ずつのまとまりで扱う","別の短い写真集で探し方を一度練習する","閲覧済みの写真を履歴に残す","迷ったら逆順でも探せるようにする"]]
 ];
+// 導入劇の筋書きはすべて教材用。各条件は別の原稿を選び、見せなかった断片を後から補わない。
+const investigations = [
+ {
+  id:'stage', name:'シェイクスピア', genre:'英国戯曲部', title:'シェイクスピアの二人、共演させてみる？',
+  evidence:[
+   {name:'『冬物語』',mark:'米',text:'羊飼いの息子が買い物のメモを見て首をひねる。妹は米を何に使う気だ？',source:'第4幕 第3場',url:'https://www.folger.edu/explore/shakespeares-works/the-winters-tale/read/4/3/'},
+   {name:'『ヘンリー五世』',mark:'葱',text:'リーキ（西洋ネギ）を食べろと迫られたピストル。においだけでもごめんだと拒む。',source:'第5幕 第1場',url:'https://www.folger.edu/explore/shakespeares-works/henry-v/read/5/1/'}
+  ],
+  solo:[
+   ['二本立て、まさかの五時間待ち説','冬の屋外で五世の出番を待つ。寒すぎる。','「冬」と「五」を勝手に上演条件にしたのは誰ですか。','題名を一つずつ制約にして、短い即興劇を作る。'],
+   ['妹、兄を使った福袋調理説','妹「材料は書いた。献立は帰ってきた兄の顔で決める」','兄の困惑だけで妹の計画を決めるな。','同じ買い物メモから、役者ごとに別の献立を即興で演じる。'],
+   ['ネギ、主演俳優説','ピストルが一歩下がる。ネギが一歩前へ出る。客席、総立ち。','小道具に脚を生やすな。','人が避ける動きだけで、小道具に意思があるように見せる。']
+  ],
+  scene:'羊飼いの息子「この米、どうしたもんかな」\nピストル「まずうちさぁ、ネギ余ってんだけど……」\n暗転。舞台袖から、鍋を振る音。',
+  claim:'シェイクスピアはなぜ炒飯を作らなかったのか？',
+  punch:'米とネギ、共演NG説。',
+  objection:'待って。原典に鍋を持ち込んだの、調査隊だよね？',
+  correction:'米とネギは別々の戯曲に登場する。二人の共演も炒飯もここで足した。作者本人が炒飯を作らなかったかどうかも、この二場面からはわからない。',
+  idea:'別の芝居から食材を一つずつ借り、幕間にその二作をつなぐ一皿を出す。',
+  test:'料理名を伏せて四群に別々の手がかりを渡す。「炒飯」を自発的に挙げた割合を比べる。先にオチを読んだ人は別に集計する。',
+  comments:['ん？','原典あって草','出典兄貴たすかる','文学部こわれる'],
+  reaction:['鍋はどこから来た','米とコメが合流した','これが四大悲劇の五つ目か','油は？'],
+  credit:'問いの着想はOpusOpus『シェイクスピアはなぜ炒飯を作らなかったのか』から。断片は戯曲の要約。会話・新説はこの教材の創作。'
+ },
+ {
+  id:'vienna',name:'与謝野晶子',genre:'ウィーン支部',title:'1912年、二人の道は交わったか？',
+  evidence:[
+   {name:'与謝野晶子',mark:'宿',text:'旅先のウィーンは宗教大会で大混雑。宿探しに苦労した晶子は、滞在を二、三日と記した。',source:'『巴里より』「維納」',url:'https://www.aozora.gr.jp/cards/000320/files/2168_42800.html'},
+   {name:'アドルフ・ヒトラー',mark:'絵',text:'1908年から1913年にかけてウィーンに住み、街の風景を水彩画に描いて売っていた。',source:'米国ホロコースト記念博物館',url:'https://encyclopedia.ushmm.org/content/en/article/adolf-hitler-early-years-1889-1921'}
+  ],
+  solo:[
+   ['配役表だけで歴史改変説','二人の名前を隣に書いたら、客席から「逃げて」の声。','名簿の隣は現地の隣じゃないぞ。','並べる順番だけで人物の関係を想像させる。'],
+   ['満室の宿、観光名所説','宿を断られるたびに、断った宿の看板を一首に詠む。','宿探しの苦労から連作が生まれたという資料は？','泊まれなかった宿だけで旅の道筋を描く。'],
+   ['風景画、迷子救済装置説','青年「この絵と同じ景色を見つけたら、そこを右です」','絵を道案内に使ったのは創作です。','曲がり角で見える風景を順に並べて道案内を作る。']
+  ],
+  scene:'晶子「一枚、絵をお願いできますか」\n青年「どこの景色を？」\n晶子「今夜泊まれる宿までの地図を」',
+  claim:'与謝野晶子はなぜヒトラーを倒さなかったのか？',
+  punch:'視聴者だけが歴史を二周目プレイしている説。',
+  objection:'同じ街にいた。会った。未来も知っていた。二段飛ばしはまずいですよ！',
+  correction:'滞在時期は重なる。すれ違う確率が高かったとも、実際に出会ったとも、この二つの史料からは言えない。青年のその後を知っているのは後世の私たちだ。',
+  idea:'同じ街を旅人の日記と住人の絵で交互に描く。二人は最後まで会わず、観客だけが場所の重なりに気づく。',
+  test:'人物名を冒頭で明かす版と最後で明かす版を別の人に見せる。描いていない出会いを「見た」と答える割合を比べる。',
+  comments:['世界史履修兄貴','未来人多すぎィ','そこにいたのか','資料は大事'],reaction:['セーブデータ持ち込むな','当時は初見プレイだぞ','歴史に攻略本はない','その会話どこ情報？'],
+  credit:'断片は紀行文と伝記資料の要約。二人の接触や発言を裏付ける記録としては扱えません。'
+ },
+ {
+  id:'lion',name:'消えたライオン',genre:'野生の調査隊',title:'誰も見ていないのに、なぜ吠える？',
+  evidence:[
+   {name:'調査隊の録音',mark:'獅',text:'隊長が「ガオー」と呼ぶ。谷の向こうで「ガオー」と鳴く。隊長がむせると、相手もむせた。'},
+   {name:'谷の地形',mark:'谷',text:'向かいの岩壁で音が跳ね返る。小さな物音まで、少し遅れてこちらに戻ってくる。'}
+  ],
+  solo:[
+   ['動物番組、全員遅刻説','カメラは回っている。出演者が一匹も来ない。','番組名だけで出勤簿を作るな。','姿を見せず、周囲の反応だけで動物を描く。'],
+   ['ライオン、隊長の古参リスナー説','隊長「私の咳まで完コピだと……」','似た声が返ってきても、発声者は特定できない。','相手の口癖をまねるたび、二人の距離が縮む芝居にする。'],
+   ['谷底、天然の合唱部説','一人で入部したのに、返事はいつも二人分。','人数を反響音で数えるな。','返ってくる声を次の台詞の合図にする。']
+  ],
+  scene:'隊長「我々は三日三晩、ライオンの声を追った」\n隊員「隊長。今日は一回、黙ってもらっていいすか」\n――以来、谷は静かだった。',
+  claim:'インムライオンの正体、ついに判明か。',
+  punch:'調査隊がいないと存在できないライオン説。',
+  objection:'お前が吠えてたんかい。で、本物がいない証明は？',
+  correction:'声が反響したとしても、谷に動物がいない証拠にはならない。そもそもこの調査日誌は架空です。',
+  idea:'自分が出した音を、帰り道で別の生き物の声として聞く回遊型の展示にする。',
+  test:'録音の遅れだけを変える。自分の声を別の話者だと思う人の割合が変わるか調べる。',
+  comments:['野生の調査隊','また遭難してる','イヤホン推奨（無音）','ガオー'],reaction:['お前じゃい！','取材班が発生源で草','野生の隊長','調査終了のお知らせ'],
+  credit:'「インムライオン調査隊」から着想した架空の探検記。実際の観測データはありません。'
+ },
+ {
+  id:'fuel',name:'徒歩給油RTA',genre:'ガバガバ計測部',title:'給油所までの最速ルート、見つかる。',
+  evidence:[
+   {name:'タイマー',mark:'秒',text:'スタンドに着いた瞬間に計測終了。歩けば一分。車は一方通行を回るので三分かかる。'},
+   {name:'依頼書',mark:'車',text:'自宅の車をスタンドで満タンにすること。依頼主は出発前と帰宅後の燃料計を確認する。'}
+  ],
+  solo:[
+   ['最速記録、提出書類で決まる説','申請欄には「速かったです」とだけ書かれていた。','何をいつまで測ったんですかね。','同じ競技に二つのゴールを作り、勝者が変わるか見る。'],
+   ['徒歩、ぶっちぎりの世界記録説','実況「一分で到着！　車はまだ来ていません！」','到着タイムを比べた限りでは正しい。何をしに行った？','到着までの時間と、用事を終えるまでの時間を別々に測る。'],
+   ['満タン確認、燃料計の写真で十分説','依頼主「その写真、いつ撮りました？」','出発前の写真一枚では変化がわからない。','対象を固定して作業の前後を同じ角度で記録する。']
+  ],
+  scene:'走者「はい、ここでタイマーストップ。徒歩一分です」\n店員「お車は？」\n走者「自己ベストのために置いてきました」',
+  claim:'徒歩給油RTA、世界記録更新。',
+  punch:'車を置いていくと車より速い説。なお給油量は0 L。',
+  objection:'完走したのは走者だけ。車はスタート地点で何してるんですかね……。',
+  correction:'タイマーが測るのは人の到着。依頼の完了条件は車の給油。実際の道路や給油所を使った記録ではない。',
+  idea:'タスクの完了を宣言した時刻と、対象の状態が実際に変わった時刻を、別々に記録する。',
+  test:'模擬タスクで、到着だけを見る判定と燃料計も見る判定に同じ記録を渡す。未完了なのに合格した件数を比べる。',
+  comments:['走者兄貴','ここから計測開始','レギュ確認しろ','軽量化の極み'],reaction:['車「解せぬ」','給油要素どこ？','レギュ違反です','記録なし、ガソリンなし'],
+  credit:'会話から作った架空のタイムアタック。時間や数値は説明用の設定です。'
+ },
+ {
+  id:'shelf',name:'消えた先輩',genre:'迫真図書委員会',title:'検索すると出てくるのに、なぜいない？',
+  evidence:[
+   {name:'目撃情報',mark:'先',text:'校内で「野獣先輩」を探すと全員が知っている。最後にどこで見たかを聞くと、全員が別の棚を指した。'},
+   {name:'蔵書検索',mark:'本',text:'資料番号114514。検索結果は「在架」。指定の棚は空っぽ。返却記録には担当者の名前しかない。'}
+  ],
+  solo:[
+   ['先輩、図書委員長説','委員長「まずうちさぁ、蔵書あんだけど」','名前と肩書をくっつけただけでは？','同じ題材を、別の役職に置き換えて自己紹介してもらう。'],
+   ['先輩、全フロアに同時出現説','同時刻に三つの棚で目撃。三人に聞くと、全員が友達から聞いたと言う。','情報源が一人かもしれない。','伝聞をたどり、同じ出典を一件にまとめて地図に載せる。'],
+   ['蔵書検索、未来予知説','司書「明日には戻ってくると思って……」','棚と記録のどちらが違うのか、まだ調べていない。','棚に戻す直前に、本と棚の位置記号を照合する。']
+  ],
+  scene:'司書「先輩、どの棚に戻しました？」\n後輩「えっ、先輩をですか？」\n司書「そうだよ（便乗）」',
+  claim:'野獣先輩、図書館の本説。',
+  punch:'みんな知っている。検索すれば出てくる。なのに現物が見つからない。Q.E.D.（大嘘）',
+  objection:'それだと行方不明のリモコンも先輩になるぞ。',
+  correction:'似た性質があるだけで、二つの対象が同じだとは言えない。目撃情報も資料番号も教材用の作り話。',
+  idea:'本と棚に同じ位置記号を付けて、実際に戻した棚も記録する。これが元の図書室の例題です。',
+  test:'「内蔵例文で試す」のシード4219で、記録だけ、位置記号だけ、両方、どちらもなしの棚違い率を比較する計画を確認する。',
+  comments:['まずうちさぁ','図書委員兄貴','新説シリーズ','こ↑こ↓'],reaction:['証明終了（大嘘）','リモコン先輩説','図書室に帰ってきた','伏線回収やりますねぇ！'],
+  credit:'架空の図書室を舞台にした新説シリーズ風の作例です。'
+ }
+];
+const caseArms=['名前だけ','A だけ','B だけ','A ＋ B'];
+// 新説と査読を別の段階にし、片側の条件では伏せた手がかりを解説にも出さない。
+function caseView(id,arm,phase){
+ const episode=investigations.find(x=>x.id===id);
+ if(!episode || !Number.isInteger(arm) || arm<0 || arm>3 || ![0,1,2].includes(phase)) throw new RangeError('調査条件が不正です');
+ const both=arm===3;
+ const evidence=episode.evidence.map((item,i)=>arm & (1<<i) ? {...item} : {name:item.name});
+ const view={id,arm,phase,condition:caseArms[arm],title:episode.title,evidence};
+ if(phase>0){
+  const [claim,scene]=both?[episode.claim,episode.scene]:episode.solo[arm];
+  view.report={claim,scene,punch:both?episode.punch:''};
+ }
+ if(phase===2){
+  const [objection,idea]=both?[episode.objection,episode.idea]:episode.solo[arm].slice(2);
+  view.review={objection,idea,correction:both?episode.correction:'',test:both?episode.test:'',credit:both?episode.credit:''};
+ }
+ return view;
+}
 function randomFor(seed) {
  let s = seed >>> 0;
  return () => {
@@ -410,13 +668,139 @@ $('topic').onchange=generate;
 for(const i of [0,1]) $('swap'+i).onclick=()=>{rotate(run,i);arm=3;render();};
 for(const b of $('arms').querySelectorAll('button')) b.onclick=()=>{arm=+b.dataset.arm;render();};
 $('save').onclick=()=>download('mixer-'+run.seed,{mode:'rules',run,view:describe(run,arm),conditions:[0,1,2,3].map(i=>describe(run,i).sentence),status:'教材用の内蔵例文を抽選。AI推論なし。効果は未検証。誤文は意図的に加えた例。'});
-function switchMethod(ai){
- $('toy').hidden=ai;$('ai').hidden=!ai;
- $('toyTab').setAttribute('aria-pressed',String(!ai));$('aiTab').setAttribute('aria-pressed',String(ai));
- if(!ai && !run) generate();
- if(ai && !$('custom').value.trim()) draw();
+const notes=new Map();
+let episodeIndex=0,mask=3,phase=0;
+let commentsOn=true;
+const chapterIcons=['劇','旅','獅','走','本'];
+const twoDigits=n=>String(n).padStart(2,'0');
+const noteKey=()=>investigations[episodeIndex].id+'-'+mask;
+function scrollToCase(){
+ if($('show').getBoundingClientRect().top<0) $('show').scrollIntoView({block:'start'});
 }
-$('toyTab').onclick=()=>switchMethod(false);$('aiTab').onclick=()=>switchMethod(true);
+function runComments(){
+ const ticker=$('ticker');
+ ticker.replaceChildren();
+ if(!commentsOn) return;
+ const episode=investigations[episodeIndex];
+ const words=phase===2?['査読兄貴オッスオッス','そこは残るのか','急に論文になるな','やりますねぇ！']:
+  mask!==3?['条件変わったな','比較たすかる','これもうわかんねぇな','別ルート入った']:
+  phase===1?episode.reaction:episode.comments;
+ words.forEach((word,i)=>{
+  const line=document.createElement('span');
+  line.textContent=word;
+  line.style.animationDelay=(-2.4+i*1.2)+'s';
+  ticker.append(line);
+ });
+}
+$('barrage').onclick=()=>{
+ commentsOn=!commentsOn;
+ $('barrage').setAttribute('aria-pressed',String(commentsOn));
+ say('barrage',commentsOn?'コメント ON':'コメント OFF');
+ $('ticker').hidden=!commentsOn;
+ $('grass').disabled=!commentsOn;
+ runComments();
+};
+$('grass').onclick=()=>{
+ const lane=$('ticker');
+ const old=lane.querySelector('.myGrass');
+ const line=document.createElement('span');
+ line.className='myGrass';
+ line.textContent='草'.repeat(Math.min(12,1+(old?.textContent.length||0)));
+ if(old)old.remove();
+ line.style.animationDelay='-1.1s';
+ line.onanimationend=()=>line.remove();
+ lane.prepend(line);
+};
+function paintCase(){
+ const episode=investigations[episodeIndex],view=caseView(episode.id,mask,phase);
+ const {report,review}=view;
+ for(const [i,button] of Array.from($('chapters').children).entries()){
+  button.setAttribute('aria-pressed',String(i===episodeIndex));
+ }
+ for(const button of $('caseArms').querySelectorAll('button')){
+  button.setAttribute('aria-pressed',String(+button.dataset.mask===mask));
+ }
+ say('episode','第'+twoDigits(episodeIndex+1)+'話　'+['証拠を確認','投稿者の新説（創作）','迫真査読部（寸劇）'][phase]);
+ say('question',review?.objection||report?.claim||view.title);
+ $('clues').hidden=phase!==0;
+ $('report').hidden=phase!==1;
+ $('review').hidden=phase!==2;
+ view.evidence.forEach((item,i)=>{
+  const link=$('source'+i);
+  link.closest('.slip').classList.toggle('missing',!item.text);
+  say('name'+i,item.name);
+  say('clue'+i,item.text||'この条件では説明を伏せます。');
+  say('mark'+i,item.mark||'');
+  link.hidden=!item.url;
+  link.textContent=item.source?item.source+' ↗':'';
+  if(item.url) link.href=item.url;
+  else link.removeAttribute('href');
+ });
+ say('scriptLines',report?.scene||'');
+ say('punch',report?.punch||'');
+ say('correction',review?.correction||'');
+ say('survivor',review?.idea||'');
+ say('checkPlan',review?.test||'');
+ say('credit',review?.credit||'');
+ const last=episodeIndex===investigations.length-1;
+ say('proceed',phase===0?'▶ 新説を唱える':phase===1?'査読して、どうぞ →':last?'最初の調査へ ↺':'次の調査へ →');
+ $('backCase').hidden=phase===0;
+ say('backCase',phase===2?'← 新説':'← 証拠');
+ $('caseSave').hidden=phase===0;
+ $('toLibrary').hidden=episode.id!=='shelf'||mask!==3||phase!==2;
+ say('memoLabel',episode.name+'　／　'+view.condition+'　この条件で考えたことを記録できます。');
+ $('memo').value=notes.get(noteKey())||'';
+ runComments();
+}
+function chooseEpisode(i){
+ episodeIndex=i;mask=3;phase=0;paintCase();scrollToCase();
+}
+investigations.forEach((entry,i)=>{
+ const button=document.createElement('button');
+ const icon=document.createElement('i'),content=document.createElement('span');
+ icon.textContent=chapterIcons[i];icon.setAttribute('aria-hidden','true');
+ const name=document.createElement('b'),meta=document.createElement('small');
+ name.textContent=entry.name;meta.textContent=twoDigits(i+1)+'　'+entry.genre;
+ content.append(name,meta);button.append(icon,content);
+ button.onclick=()=>chooseEpisode(i);
+ $('chapters').append(button);
+});
+$('memo').oninput=()=>notes.set(noteKey(),$('memo').value);
+for(const b of $('caseArms').querySelectorAll('button')){
+ b.onclick=()=>{if(mask!==+b.dataset.mask){mask=+b.dataset.mask;phase=0;paintCase();}};
+}
+$('proceed').onclick=()=>{
+ if(phase===2)chooseEpisode((episodeIndex+1)%investigations.length);
+ else{phase++;paintCase();scrollToCase();}
+};
+$('backCase').onclick=()=>{
+ phase=Math.max(0,phase-1);paintCase();scrollToCase();
+ if(phase===0)$('proceed').focus({preventScroll:true});
+};
+function saveCase(){
+ const entry=investigations[episodeIndex];
+ download('inmu-'+entry.id+'-'+mask+'-'+phase,{
+  mode:'investigation',name:entry.name,view:caseView(entry.id,mask,phase),
+  note:notes.get(noteKey())||'',status:'導入用の創作。画面の査読は寸劇で、実験データではありません。'
+ });
+}
+$('noteSave').onclick=$('caseSave').onclick=saveCase;
+function switchMethod(mode){
+ for(const id of ['show','toy','ai']){
+  $(id).hidden=id!==mode;
+  $(id+'Tab').setAttribute('aria-pressed',String(id===mode));
+ }
+ if(mode==='toy'&&!run)generate();
+ if(mode==='ai'&&!$('custom').value.trim())draw();
+ if(mode==='show')paintCase();
+}
+for(const id of ['show','toy','ai'])$(id+'Tab').onclick=()=>switchMethod(id);
+$('toLibrary').onclick=()=>{
+ $('topic').value='auto';$('seed').value='4219';
+ generate();switchMethod('toy');$('toyTab').focus({preventScroll:true});
+ $('toyTab').scrollIntoView({block:'nearest'});
+};
+switchMethod('show');
 function invalidate(){
  batch=null;$('second').hidden=true;
  $('prompt2').value='';say('prompt2Msg','');say('parse','');say('saveMsg','');

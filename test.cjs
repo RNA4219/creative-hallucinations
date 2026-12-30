@@ -73,3 +73,48 @@ test('一段目には分野を指定せず、二段目には採用した断片�
   for(const r of rows) assert.ok(next.includes(JSON.stringify(r)));
   assert.ok(next.includes('二つ以上'));
 });
+
+const { investigations, caseView } =
+  vm.runInNewContext(engine+'\n;({investigations,caseView})');
+
+test('導入全5話の4条件を3段階で表示し、未選択の資料や先の展開を含めない', () => {
+  assert.deepEqual(Array.from(investigations,e=>e.id),['stage','vienna','lion','fuel','shelf']);
+  for(const e of investigations) for(let mask=0;mask<4;mask++) for(let phase=0;phase<3;phase++){
+    const v=caseView(e.id,mask,phase);
+    assert.equal(v.evidence.length,2);
+    assert.equal(v.condition,['名前だけ','A だけ','B だけ','A ＋ B'][mask]);
+    v.evidence.forEach((fragment,i)=>{
+      assert.equal(fragment.name,e.evidence[i].name);
+      if(mask & (1<<i)) assert.ok(fragment.text);
+      else assert.deepEqual(Object.keys(fragment),['name']);
+    });
+    assert.equal(Boolean(v.report),phase>0);
+    assert.equal(Boolean(v.review),phase===2);
+    if(v.report) assert.ok(v.report.scene && v.report.claim);
+    if(v.review) {
+      assert.ok(v.review.idea && v.review.objection);
+      assert.equal(Boolean(v.review.test),mask===3);
+      assert.equal(Boolean(v.review.credit),mask===3);
+    }
+    if(mask!==3 || phase===0) assert.ok(!JSON.stringify(v).includes(e.claim));
+  }
+});
+test('炒飯は新説で初めて登場し、紀行と伝記の重なりを出会いと混同しない',()=>{
+  assert.doesNotMatch(JSON.stringify(caseView('stage',3,0)),/炒飯|チャーハン/);
+  assert.match(caseView('stage',3,1).report.claim,/炒飯/);
+  assert.match(caseView('vienna',3,2).review.correction,/言えない/);
+  for(const id of ['stage','vienna']){
+    for(const fragment of caseView(id,3,0).evidence){
+      assert.match(fragment.url,/^https:\/\//);
+      assert.ok(fragment.source);
+    }
+  }
+});
+test('不正な調査対象と表示範囲を拒否し、全スクリプトの構文を検査する',()=>{
+  for(const args of [['x',3,0],['lion',4,0],['stage',2,3],['fuel',-1,2],['shelf',1.2,0]]){
+    assert.throws(()=>caseView(...args),/調査条件/);
+  }
+  const scripts=Array.from(source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g),m=>m[1]);
+  assert.equal(scripts.length,2);
+  new vm.Script(scripts.join('\n'));
+});
