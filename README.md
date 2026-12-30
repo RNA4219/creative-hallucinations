@@ -28,7 +28,7 @@ AIの説明に誤りが見つかったとき、その説明は丸ごと捨てる
 | --- | --- |
 | [論文 PDF](paper.pdf) ・ [Markdown](paper.md) | RNA4219（2026）著、査読前の公開版 1.0。櫛の例は第1節、実験5の結果は表12に掲載 |
 | [再集計データ](data.zip) | 採点結果とシード値。集計手順はZIP内の README.md に記載。モデルの重みと生成用コードは含みません |
-| [解説教材「発想ミキサー」](https://rna4219.github.io/creative-hallucinations-lite/) | 内蔵例文を使った仮説の比較と、外部AIに渡す指示文の作成 |
+| [解説教材「発想ミキサー」](https://rna4219.github.io/creative-hallucinations/) | 内蔵例文を使った仮説の比較と、外部AIに渡す指示文の作成 |
 
 ## 論文の実験アーキテクチャ
 
@@ -36,7 +36,7 @@ AIの説明に誤りが見つかったとき、その説明は丸ごと捨てる
 
 ![Sigma の類推から96組の入力を作り、6条件で Hy4.1 が生成した仮説を Qwen4 と Nemotron が独立に判定する流れ](diagrams/experiment.png)
 
-[実験5の図をダウンロード（draw.io）](https://github.com/RNA4219/creative-hallucinations-lite/raw/refs/heads/main/diagrams/experiment.drawio)
+[実験5の図をダウンロード（draw.io）](https://github.com/RNA4219/creative-hallucinations/raw/refs/heads/main/diagrams/experiment.drawio)
 
 櫛の例では、配管の説明を固定して櫛の材質に関する誤りだけを直すのが **E1 と C1** の比較です。**N0** では「櫛・フォーク・管・配管」にあたる英単語だけを残します。
 
@@ -59,7 +59,7 @@ GitHub Pages が配信する [index.html](index.html) に、解説のための�
 
 ![内蔵例文を比較する経路と、外部AIに指示文をコピーして仮説を受け取る経路。どちらも端末にJSONで保存できる](diagrams/mixer.png)
 
-[発想ミキサーの図をダウンロード（draw.io）](https://github.com/RNA4219/creative-hallucinations-lite/raw/refs/heads/main/diagrams/mixer.drawio)
+[発想ミキサーの図をダウンロード（draw.io）](https://github.com/RNA4219/creative-hallucinations/raw/refs/heads/main/diagrams/mixer.drawio)
 
 - **内蔵例文**では、`sample` が二つの仕組みを選び、`describe` が「基準」「A だけ」「B だけ」「A ＋ B」の各条件で試す操作と予測を組み立てます。初期設定のシード値 `4219` では、図書室の返却方法を比べられます。
 - **外部AI**では、`firstPrompt` が断片を集める指示を作ります。`parseRows` が「分野1｜分野2｜共通する仕組み」の3列を読み取り、分野の順序が逆でも同じ仕組みなら1件にまとめます。2〜64件を採用すると、`nextPrompt` が仮説を求める指示を作ります。
