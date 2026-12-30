@@ -8,208 +8,380 @@
 <title>発想ミキサー｜Creative Hallucinations</title>
 <meta name="description" content="AIの嘘は、自由な想像である。誤りを訂正しても、どんな着想が残るだろうか。論文『ハルシネーションの創造的利用』の解説教材。新説調査隊の寸劇で、史料と想像の境目を探ります。">
 <style>
-:root{--ink:#122f34;--sea:#006b60;--hot:#ab4623;--rule:#c6d1c9;--page:#f6f5ed;--mint:#dcefe5;--peach:#fae5d5;--paper:#fffefa;--muted:#4e655f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:15px/1.75 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;overflow-wrap:anywhere}
-main,footer,header{width:min(1060px,92%);margin:auto}
-header,footer,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header,footer{padding:22px 0;font-size:13px;letter-spacing:.04em}
-header{border-bottom:1px solid var(--ink)}
-.brand,.tag,.eyebrow,.id{font:700 12px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.09em}
-.brand{display:flex;align-items:center;gap:10px}.mark{width:19px;height:19px;background:var(--sea);border-radius:50%;box-shadow:9px 0 #e3794d;mix-blend-mode:multiply;margin-right:8px}
-a{color:var(--sea);text-underline-offset:4px}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:30px 0 20px}
-.hero svg{width:28%;max-width:268px;flex:none}
-h1,h2,h3,p{margin:0}
-.mixer{color:var(--sea);font-size:18px;font-weight:700;letter-spacing:.06em}
-h1{font-size:clamp(28px,4vw,54px);letter-spacing:-.04em;line-height:1.3;margin:10px 0 18px}
-h1 span{display:inline-block;color:var(--sea)}
-.lead{font-size:clamp(15px,1.3vw,17px);line-height:1.9}
-.question{font-size:clamp(16px,1.5vw,20px);font-weight:700;margin-top:16px}
-.study{border-top:1px solid var(--rule);padding-top:22px;margin-top:32px}
-.study h2{font-size:18px}
-.study p{margin:10px 0;max-width:52em}
-.study .line{gap:8px 22px;font-size:14px;font-weight:600}
-h2{font-size:clamp(20px,2.5vw,27px);line-height:1.46;letter-spacing:-.015em}
-h3{font-size:18px;line-height:1.5}
-.eyebrow{color:var(--sea)}.dim,small{color:var(--muted);font-size:13px}
-button,input,select,textarea{font:inherit;color:inherit;border:1px solid #91a49a;border-radius:7px;padding:9px 13px;max-width:100%;background:var(--paper)}
-button,select,summary{cursor:pointer}
-button{font-weight:650;line-height:1.6}button:hover{border-color:var(--sea);background:#e1f2ea}
-button.primary{background:var(--sea);border-color:var(--sea);color:#fff}button.primary:hover{background:#004c46}
-button:disabled{cursor:default;opacity:.45}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #db783c;outline-offset:3px}
-nav{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
-nav button[aria-pressed=true]{border-color:var(--sea);background:var(--sea);color:white}
-.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:14px 0}
-label{font-size:13px;font-weight:bold}label.grow{flex:1 1 260px}
-label input,label select{display:block;margin-top:4px;width:100%;font-size:15px;font-weight:500;height:46px}
-.controls button{min-height:46px}#seed{width:141px;font-family:monospace}.bar{margin:24px 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-article,.panel{background:var(--paper);padding:22px 25px;border:1px solid var(--rule);border-radius:14px}
-article{position:relative;padding-top:18px;border-top:4px solid var(--tone)}
-article.a{--tone:var(--sea);--shade:var(--mint)}article.b{--tone:var(--hot);--shade:var(--peach)}
-.tag{background:var(--shade);color:var(--tone);padding:5px 10px;border-radius:5px}
-article h3{font-size:22px;margin:13px 0 6px}article .relation{color:var(--tone);font-weight:bold}
-article button,.compact{font-size:13px;padding:6px 12px}
-.result{margin:18px 0;background:var(--ink);color:#f4f8ef;border-radius:14px;padding:24px 28px}
-.result h2{margin:14px 0 16px;font-size:clamp(19px,2.2vw,25px);line-height:1.65;font-weight:600}
-.result .eyebrow{color:#9ee1c9}.result small{color:#c4dad3}.result button{background:transparent;color:white;border-color:#8ca8a0;font-size:13px;padding:6px 12px}
-.result button[aria-pressed=true]{background:#b2f0d7;color:var(--ink);border-color:#b2f0d7}
-.line{justify-content:start;gap:8px}
-details{border-top:1px solid var(--rule);padding:15px 0}
-summary{font-weight:bold}details p,details .controls,.panel p,.panel h3{margin:9px 0}
-.callout{margin-top:12px;padding:14px 18px;background:var(--peach);border-radius:9px}
-.save{justify-content:end;margin:16px 0 26px}footer{border-top:1px solid var(--ink);margin-top:40px}
-.license{width:100%;padding-bottom:0}
-pre{white-space:pre-wrap;font-size:12px;line-height:1.5}
-textarea{width:100%;resize:vertical;display:block;font:14px/1.6 monospace;margin:6px 0 10px}
-textarea[readonly]{background:#f1f5ef}
-.panel{margin:15px 0}.num{font:700 13px monospace;color:var(--sea);margin-right:7px}
-.status{font-size:14px;color:var(--hot);font-weight:bold}.status:empty{display:none}
-[hidden]{display:none!important}
-@media(max-width:680px){
- .grid{grid-template-columns:1fr;gap:12px} .hero svg{display:none}
- header,footer{font-size:12px;padding:15px 0}.brand{font-size:10px}.hero{padding:23px 0 12px}
- h1{font-size:clamp(28px,8.5vw,42px)}h1 span{display:block}
- .mixer{font-size:16px}.question span{display:block}
- .study h2{font-size:16px}.study .row{gap:4px}
- body{font-size:14px}nav{gap:10px}article,.panel,.result{padding:16px 18px}
- label.grow{flex-basis:100%}.controls{gap:9px}#seed{width:126px}
- input,textarea,label input,label select{font-size:16px}.controls button{padding:9px 11px}
- .result .row{align-items:start}.row{gap:8px}article h3{font-size:20px}
+@layer foundation, entry, study, forms, investigation, adaptive;
+@layer foundation {
+ :root {
+  --navy:#151f3b; --indigo:#2149dd; --cinnabar:#f35c31; --night:#1432a7;
+  --mist:#f7f9fc; --slate:#50627d; --line:#cfd7e5; --white:#fff;
+  --ink:var(--navy); --secondary:var(--slate); --brand:var(--indigo); --accent:var(--cinnabar);
+  --surface:var(--white); --background:var(--mist); --rule:var(--line); --strong:var(--night);
+  --mist-blue:#eaf0ff; --mist-red:#fff0e8; --rust:#ab3414; --alert:#af291f;
+  --type-ui:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --reading:Georgia,"Times New Roman",serif;
+  --thin:1px; --radius:10px; --sheet-radius:18px;
+  --small:clamp(.8125rem,1.1vw,.875rem);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px; --space-14:56px;
+  --gap:var(--space-4); --edge:var(--space-5); --padding:var(--space-5);
+  --control:48px; --speed:160ms; --bound:1200px;
+ }
+ *,*::after,*::before{box-sizing:border-box}
+ [hidden]{display:none!important}
+ body{margin:0;min-block-size:100vh;min-block-size:100svh;display:flex;flex-direction:column;background:var(--background);color:var(--ink);font:400 1rem/1.8 var(--type-ui);line-break:strict;overflow-wrap:anywhere}
+ h1,h2,h3,p,figure,pre{margin:0}
+ h1,h2,h3{line-height:1.45;text-wrap:pretty;letter-spacing:-.025em}
+ h2{font-size:clamp(1.25rem,2.1vw,1.625rem)}
+ h3{font-size:clamp(1.125rem,1.8vw,1.375rem)}
+ .wrap{inline-size:min(var(--bound),100% - 2 * var(--edge));margin-inline:auto}
+ :is(a,button,input,select,textarea,summary){color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+ :focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+ ::selection{background:#cee0ff;color:var(--ink)}
+ a,button,summary,select{cursor:pointer}
+ a,button,.between,.controls,.brand,.bar,.mast,.footline,summary,nav,.guidance,#scope,.step h2{display:flex;align-items:center;gap:var(--space-2)}
+ a,button,summary{font-weight:650;font-size:.9375rem;min-block-size:44px;transition:background var(--speed),color var(--speed),border-color var(--speed)}
+ a{text-decoration:none}
+ .icon{display:block;flex:none;inline-size:1.25rem;block-size:1.25rem}
+ button{justify-content:center;padding:var(--space-2) var(--space-4);border:var(--thin) solid var(--rule);border-radius:var(--radius);background:var(--surface);line-height:1.55;min-block-size:var(--control)}
+ button:hover{color:var(--brand);border-color:var(--brand)}
+ :is(a,summary,.quiet):hover{color:var(--brand);text-decoration:underline;text-underline-offset:.28em}
+ button.primary,button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--white)}
+ :is(button.primary,button[aria-pressed=true]):hover{background:var(--strong);border-color:var(--strong)}
+ button:active,summary:active,a:active{transform:translateY(1px)}
+ button:disabled{color:var(--secondary);opacity:.58;cursor:default;transform:none;text-decoration:none}
+ .quiet{border:0;padding:var(--space-1) 0;min-block-size:44px;font-size:var(--small);background:transparent}
+ .quiet .icon{inline-size:1.1rem;block-size:1.1rem}
+ .mast,.footline,.bar,.between,summary{justify-content:space-between}
+ .bar,.between,.controls{flex-wrap:wrap}
+ .mast{padding-block:var(--space-3)}
+ .brand{font-size:1.125rem;letter-spacing:-.03em;font-weight:700;line-height:1.5}
+ .symbol{inline-size:32px;block-size:auto;flex:none}
+ #article{font-size:var(--small);white-space:nowrap;gap:var(--space-1)}
+ #article .icon{inline-size:1.125rem}
+ #article .icon:last-child{inline-size:1rem}
+ .wide{display:none}
+ main{flex:auto;display:flex;flex-direction:column;justify-content:flex-start}
+ footer{font-size:var(--small);color:var(--secondary)}
+ .footline{padding-block:var(--space-2);border-top:var(--thin) solid var(--rule);font-variant-numeric:tabular-nums}
+ .footline .english{display:none}
+ #showTerms[aria-expanded=true] .icon{transform:rotate(180deg)}
+ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-inline-size:80ch;margin:var(--space-4) auto var(--space-10);font:400 .8125rem/1.65 ui-monospace,monospace}
+ @media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  :is(button,a,summary):active{transform:none}
+ }
 }
-/* 調査隊の舞台。本文と実験フォームの配色はそのまま。 */
-header{padding:15px 0}.hero{padding:20px 0 6px}.hero h1{margin:4px 0 10px}.hero .question{margin-top:8px}
-nav{margin:18px 0 15px;gap:8px}
-#show{--night:#161627;--violet:#242239;--neon:#ffdf60;--pale:#c8c7df;--pink:#ff99af}
-.theatre{color:#fff;background:var(--night);border-radius:16px;overflow:hidden;box-shadow:0 6px 0 #1415291a}
-.theatre button{background:transparent;border-color:#716e89;color:white;font-size:13px;padding:7px 11px}
-.theatre button:hover{background:#ffffff17;border-color:white}
-.theatre button:focus-visible,.theatre a:focus-visible{outline-color:#ff9b48;outline-offset:2px}
-.mast,.marquee,.transport{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
-.mast{padding:12px 21px;border-bottom:1px solid #48435e}
-.broadcast{font-size:12px;font-weight:900;background:var(--neon);color:var(--night);padding:2px 7px;transform:rotate(-4deg)}
-#showName{font-size:clamp(20px,2.2vw,26px);letter-spacing:.08em;transform:skewX(-7deg);font-weight:900}
-#grass{color:#9af2b9;min-width:44px}
-.studio{display:grid;grid-template-columns:minmax(0,1fr) 245px}
-.player{min-width:0;position:relative;background:radial-gradient(ellipse at top left,#354266 0,transparent 68%),repeating-linear-gradient(0deg,#191933 0 2px,#1c1c36 2px 4px)}
-#ticker{height:46px;overflow:hidden;position:relative;background:#0b0c1d55;pointer-events:none}
-#ticker span{position:absolute;left:100%;white-space:nowrap;color:#fff;font-size:15px;font-weight:900;line-height:22px;text-shadow:1px 2px 1px black;animation:fly 8s linear both;top:0}
-#ticker span:nth-child(even){color:var(--neon);top:22px}
-#ticker .myGrass{color:#93ffa6;font-size:20px}
-@keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(-100% - 1100px))}}
-@media(prefers-reduced-motion:reduce){
- #ticker{display:flex;gap:3px 14px;flex-wrap:wrap;justify-content:center;align-content:center}
- #ticker span{position:static;animation:none;font-size:13px}
+@layer entry {
+ .intro{display:grid;align-items:center;justify-items:center;grid-template-columns:minmax(0,1fr);padding-block:var(--space-2) var(--space-5)}
+ .heading{justify-self:start}
+ h1{font-size:clamp(2rem,10.1vw,3.75rem);font-weight:860;letter-spacing:-.048em;line-height:1.22;margin-inline-start:-.025em}
+ h1 em{font-style:normal;color:var(--brand);position:relative}
+ h1 svg{color:var(--accent);position:absolute;inline-size:108%;block-size:.2em;inset-inline-start:-3%;bottom:.015em}
+ .lead{margin-top:var(--space-5);font-size:clamp(.875rem,3.9vw,1.125rem);letter-spacing:.01em;font-weight:500;line-height:1.9;text-wrap:pretty}
+ .print{grid-row:1;position:relative;isolation:isolate;inline-size:min(75%,30svh,320px);aspect-ratio:540/474;margin-block-end:var(--space-3)}
+ .print::before{content:"";position:absolute;inset:-6%;z-index:-1;background:radial-gradient(circle,#b2c2de .85px,transparent 1px) 50% 50% / 16px 16px;mask-image:radial-gradient(ellipse,#000 40%,transparent 74%)}
+ .print canvas,.print svg{inline-size:100%;block-size:100%;position:absolute;inset:0}
+ .methods{display:flex;flex-direction:column-reverse;border-bottom:var(--thin) solid var(--rule);gap:var(--space-4)}
+ nav{justify-content:space-between;gap:var(--space-2)}
+ nav button,nav button[aria-pressed=true]{background:transparent;border:none;border-radius:0;position:relative;min-height:52px;padding:var(--space-2) 0;font-size:.875rem;gap:var(--space-1);color:var(--secondary)}
+ nav button[aria-pressed=true],nav button:hover,nav button[aria-pressed=true]:hover{color:var(--brand);background:transparent}
+ nav button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor}
+ nav button .icon{inline-size:1.125rem;block-size:1.125rem}
+ #scope{font-size:var(--small);line-height:1.75;color:var(--secondary)}
+ #scope .icon{inline-size:1.05rem;block-size:1.05rem}
 }
-.scene{padding:16px 22px 20px}
-#show :is(#punch,#credit,#correction,#checkPlan):empty{display:none}
-.reel,.playlist>.row,.marquee{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:.045em}
-.reel{color:var(--neon)}
-#caseArms{gap:4px}#caseArms button{font-size:12px;padding:6px 9px}
-#caseArms button[aria-pressed=true]{color:var(--night);background:#f6f6ff;border-color:#f6f6ff}
-#question{font-size:clamp(21px,2vw,27px);line-height:1.5;margin:12px 0 16px;text-wrap:pretty;letter-spacing:.01em}
-#clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;position:relative}
-.slip{--accent:#a23723;isolation:isolate;position:relative;overflow:hidden;color:#14182a;background:#fff4dd;border-radius:7px;padding:12px 15px 16px}
-.slip.first{--accent:#00695e;background:#e5f6ee}
-.slip .row,.slip .line{gap:4px 8px}.slip b,.slip a{font-size:12px;color:var(--accent);line-height:1.6}
-.slip b{letter-spacing:.09em}.slip strong{display:block;font-size:18px;margin:7px 0 3px;line-height:1.4}
-.slip p{font-size:14px;line-height:1.72}.slip i{position:absolute;z-index:-1;right:0;bottom:-20px;transform:rotate(-11deg);font:900 108px/1 serif;color:var(--accent);opacity:.08}
-.slip.missing{background:#24253a;border:1px dashed #999ab9;color:white}.slip.missing b,.slip.missing p{color:var(--pale)}
-#scriptLines{white-space:pre-line;font-size:clamp(15px,1.6vw,18px);line-height:1.9}
-#punch{font-size:clamp(20px,2.3vw,28px);font-weight:900;color:var(--neon);line-height:1.55;margin-top:12px}
-#envelope{border:1px dashed #aba3c9;border-radius:7px;padding:0 14px;margin-top:15px}
-#envelope summary{padding:10px 0;color:#a0e4d0}
-#envelope summary:focus-visible{outline-color:var(--neon)}
-#photoFront{margin:0 0 10px}
-.verso{background:#fff4dd;color:#292435;padding:12px 16px;margin:0 0 14px;border-radius:3px}
-.verso b{font-size:12px;color:#973d26;letter-spacing:.09em}
-#photoBack{margin:4px 0 0;white-space:pre-line;font:600 16px/1.85 "Yu Mincho",serif}
-#review p{line-height:1.75}.salvage{background:#e5f6ee;color:#142c2f;padding:12px 16px;margin:12px 0;border-radius:7px}
-.salvage b{font-size:13px;color:#00675a}.salvage p{font-weight:650}
-#credit{display:block;color:var(--pale);font-size:12px;margin-top:8px}
-.transport{margin-top:18px}.transport .go,.transport .go:hover{background:var(--neon);color:#17142b;border:1px solid #ffdf60;font-size:15px;padding:9px 18px;box-shadow:0 3px #be8425}
-.transport .go:hover{background:#ffefaa}
-#caseSave{color:var(--pale);border-color:transparent;text-decoration:underline;text-underline-offset:4px}
-.playlist{background:var(--violet);min-width:0;border-left:1px solid #494763}
-.playlist>.row{padding:13px 16px;color:var(--pale)}
-#chapters{display:grid;gap:1px}#chapters button{min-width:0;display:flex;align-items:center;text-align:left;gap:11px;border:0;border-radius:0;padding:10px 14px}
-#chapters button[aria-pressed=true]{background:#413c54;box-shadow:inset 4px 0 var(--neon);color:var(--neon)}
-#chapters button:focus-visible{outline-offset:-4px}
-#chapters b{display:block;font-size:15px;text-wrap:balance}#chapters small{display:block;font:11px/1.65 ui-monospace,monospace;color:var(--pale)}
-#chapters i{display:grid;place-items:center;flex:none;font:900 20px/1 serif;width:38px;height:38px;border-radius:5px;color:var(--night);background:#a0e4d0}
-#chapters button:nth-child(even) i{background:#ffb8c2}#chapters button:nth-child(3) i{background:#f2d89c}
-.theatre #grass:disabled{opacity:.5;cursor:default}.marquee{color:var(--pale);border-top:1px solid #48435e;padding:10px 20px;font-weight:400;letter-spacing:0}
-.fieldnotes{font-size:14px}.theatre+.fieldnotes{margin-top:16px;border-top:0}
-@media(max-width:900px){
- .studio{grid-template-columns:minmax(0,1fr)}.playlist{border-left:0;border-top:1px solid #494763}
- #chapters{display:flex;flex-wrap:wrap}#chapters i,.playlist>.row{display:none}#chapters button{flex:1 1 24%;padding:9px 4px;justify-content:center;text-align:center}#chapters button[aria-pressed=true]{box-shadow:inset 0 3px var(--neon)}
- #chapters b{font-size:13px}#chapters small{font-size:10px}
+@layer study {
+ .stage{padding-block:var(--space-5) var(--space-12)}
+ .hint,output,.status,.guidance{font-size:var(--small);color:var(--secondary);line-height:1.7}
+ .hint{margin-top:var(--space-2)}
+ .status:not(:empty),output:not(:empty){display:block;margin-top:var(--space-2);font-weight:600}
+ .status{color:var(--alert)}
+ output{color:var(--strong)}
+ .bar{margin-block:var(--space-8) var(--space-4)}
+ .bar .hint,.save .hint{margin:0}
+ .spread{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+ .sheet{--wash:var(--mist-blue);--tone:var(--strong);--signal:var(--brand);padding:var(--space-3) var(--padding) var(--padding);background:var(--wash);border-radius:var(--sheet-radius);display:flex;flex-direction:column}
+ .sheet.b{--wash:var(--mist-red);--tone:var(--rust);--signal:var(--accent)}
+ .letter{display:flex;align-items:center;gap:var(--space-2);font-weight:800;color:var(--tone);font-size:1.3rem}
+ .letter::before{content:"";inline-size:32px;block-size:24px;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,var(--signal) 0 3px,transparent 3px 5px)}
+ .sheet.b .letter::before{transform:skewX(22deg)}
+ .sheet .quiet,.sheet h3{color:var(--tone)}
+ .sheet h3{margin:var(--space-3) 0 var(--space-1)}
+ .relation,.action,.explain,.intro-step p{font-size:.9375rem}
+ .relation{padding-block-end:var(--gap)}
+ .action{border-block-start:var(--thin) solid color-mix(in srgb,var(--tone) 22%,transparent);margin-top:auto;padding-block-start:var(--gap);font-weight:550}
+ .result{margin-block:var(--space-6);padding:var(--padding);background:var(--surface);border-radius:var(--sheet-radius);border:var(--thin) solid var(--rule)}
+ .selector{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));inline-size:100%;margin-top:var(--space-2);background:#e9eef6;padding:var(--space-1);border-radius:var(--radius)}
+ .selector button{background:transparent;border:none;min-block-size:44px;padding-inline:0;font-size:.8125rem;color:var(--secondary);border-radius:7px}
+ .selector button:hover{background:var(--mist-blue);color:var(--strong)}
+ .selector button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+ .hypothesis{padding-block:var(--space-5)}
+ #idea{font-size:clamp(1.125rem,1.9vw,1.4375rem);font-weight:680;line-height:1.65}
+ #test{margin-top:var(--space-3);font-size:.9375rem}
+ .save{padding-top:var(--gap);border-top:var(--thin) solid var(--rule)}
+ .selector button[data-arm="1"][aria-pressed=true]{background:var(--strong)}
+ .selector button[data-arm="2"][aria-pressed=true]{background:var(--rust)}
+ .format{font-weight:500;font-size:.75rem}
+ details{border-bottom:var(--thin) solid var(--rule)}
+ summary{list-style:none;min-height:64px;padding-block:var(--gap);line-height:1.65;font-size:1rem}
+ summary::-webkit-details-marker{display:none}
+ summary .icon{color:var(--brand)}
+ details[open]>summary .icon:last-child{transform:rotate(45deg)}
+ .explain{max-inline-size:48em;padding-block-end:var(--space-6)}
+ .explain p+p,.explain div+p,.intro-step p{margin-top:var(--space-3)}
+ .callout{padding:var(--gap);background:var(--mist-red);border-radius:var(--radius)}
+ .callout b{font-size:var(--small);color:var(--rust)}
 }
-@media(max-width:680px){
- .hero{padding:16px 0 4px}.hero h1{margin:4px 0 8px}.lead{font-size:14px;line-height:1.65}.hero .question{margin-top:8px;font-size:15px}
- nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}nav button{padding:8px 4px;font-size:12px;line-height:1.5;text-wrap:balance}
- .mast,.scene,.marquee{padding:12px}.mast{gap:6px}.mast .line{gap:5px}#showName{font-size:17px;letter-spacing:.025em}.broadcast{font-size:10px;padding:2px 4px}
- .mast button{font-size:12px;padding:7px 8px}#grass{min-width:34px}
- #question{font-size:19px;margin:10px 0}.scene>.row{gap:6px}#clues{grid-template-columns:1fr;gap:8px}
- .slip{padding:10px 13px}.slip strong{font-size:16px;margin:3px 0}.slip p{line-height:1.55}.slip.missing p{display:none}
- .transport{gap:8px;margin:14px 0 4px}.transport .go{padding:9px 13px;font-size:14px}
- #chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px}
- #chapters button{border:1px solid #676480;border-radius:5px;flex:1 0 auto;padding:8px 7px}#chapters button[aria-pressed=true]{box-shadow:none;border-color:var(--neon)}#chapters small{display:none}#chapters button:nth-child(4) b::before{content:"第四章　"}
- .marquee{gap:2px 12px;font-size:11px}
+@layer forms {
+ label{display:block;font-size:var(--small);font-weight:650}
+ input,select,textarea{display:block;inline-size:100%;max-inline-size:100%;min-inline-size:0;min-block-size:var(--control);border-radius:var(--radius);border:var(--thin) solid #a0aec2;font-weight:450;font-size:1rem;padding:var(--space-2) var(--space-3);background:var(--surface);color:var(--ink)}
+ input,select{block-size:var(--control);margin-top:var(--space-1);line-height:1.5}
+ textarea{margin-top:var(--space-2);resize:vertical;line-height:1.75;padding:var(--gap);scroll-margin-top:var(--space-12)}
+ textarea[readonly]{font-size:.9375rem;background:#f1f5fd;border-color:#bfcce2}
+ textarea::placeholder{color:var(--secondary)}
+ :is(select,textarea,input):hover{border-color:var(--brand)}
+ [aria-invalid=true]{border-color:var(--alert)}
+ .controls{align-items:flex-end;gap:var(--space-3)}
+ .grow{min-width:0;flex:1 0 100%}
+ .seed-label{flex:1 1 115px;min-width:0;max-width:100%}
+ #seed{font-variant-numeric:tabular-nums}
+ #settings button{font-size:.875rem;padding-inline:var(--space-3)}
+ #settings #next{flex:1 0 auto}
+ .guidance{align-items:start;max-inline-size:62em}
+ .guidance .icon{margin-top:2px}
+ .step{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-6);margin-block:var(--space-8)}
+ .step+.step{padding-top:var(--space-8);border-top:var(--thin) solid var(--rule)}
+ .intro-step p{color:var(--secondary)}
+ .step h2{font-size:clamp(1.125rem,1.9vw,1.375rem);gap:var(--space-3)}
+ .step-num{display:grid;place-items:center;min-inline-size:32px;block-size:32px;border-radius:50%;background:var(--brand);color:var(--white);font-size:1rem;font-variant-numeric:tabular-nums}
+ .column{min-width:0}
+ .column .controls button{width:100%}
+ .field{margin-bottom:var(--space-5)}
+ .field .between{gap:var(--space-1)}
+ .field .quiet{color:var(--strong)}
+ .column>.hint{margin-bottom:var(--space-4)}
+ .column>.primary{inline-size:100%}
+}
+@layer investigation {
+ .studio{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-8);padding-block:var(--space-6) var(--space-12)}
+ .reel,#chapterCount{font-size:.875rem;color:var(--secondary);font-weight:600;font-variant-numeric:tabular-nums}
+ .reel{display:flex;align-items:center;gap:var(--space-3);color:var(--brand)}
+ .reel::before{content:"";inline-size:20px;block-size:2px;background:currentColor}
+ .selector [data-mask="1"][aria-pressed=true]{background:var(--strong)}
+ .selector [data-mask="2"][aria-pressed=true]{background:var(--rust)}
+ #question{margin-block:var(--space-5);font-size:clamp(1.25rem,2.05vw,1.65rem);line-height:1.6;text-wrap:pretty}
+ #clues{gap:var(--space-4)}
+ .slip{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);padding:var(--space-3) var(--space-5) var(--space-5)}
+ .slip .between{min-height:44px}
+ .slip h3{font-size:1.1875rem;margin-block:var(--space-2)}
+ .slip p{font-size:.9375rem;line-height:1.8}
+ .slip i{font:800 6.5rem/1 var(--type-ui);z-index:-1;color:var(--signal);opacity:.075;position:absolute;right:-.05em;bottom:-.05em;user-select:none}
+ .slip.missing{background:transparent;border:1px dashed #a5b4cc}
+ .slip.missing p{color:var(--secondary)}
+ .sources,.transport,.switches,.links{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3)}
+ .sources a{color:var(--tone);font-size:.8125rem;text-underline-offset:3px}
+ .transport{margin-top:var(--space-5);gap:var(--space-2)}
+ #proceed{padding-inline:var(--space-5)}
+ #caseSave{margin-inline-start:auto}
+ #report,#review,.verso,.salvage{background:var(--surface);border-radius:var(--radius);padding:var(--space-5);line-height:1.95}
+ #report,#review{border:1px solid var(--rule)}
+ #scriptLines,#punch,#correction,#checkPlan,#survivor,#credit,#photoFront,#photoBack{white-space:pre-line}
+ #report p:empty,#review p:empty,#credit:empty{display:none}
+ #punch{font-weight:700;color:var(--strong);margin-top:var(--space-4)}
+ #envelope{margin-top:var(--space-4);border-top:1px dashed var(--rule);border-bottom:0}
+ #envelope summary{justify-content:flex-start;color:var(--strong);font-size:.9375rem}
+ #envelope summary .icon:last-child{margin-inline-start:auto}
+ .verso,.salvage{background:var(--mist-red);margin-top:var(--space-4)}
+ .verso b,.salvage b{color:var(--rust);font-size:.875rem}
+ .salvage{background:var(--mist-blue)}
+ #correction:empty+.salvage{margin-top:0}
+ .salvage b{color:var(--strong)}
+ #credit{display:block;color:var(--secondary)}
+ #checkPlan,#credit{margin-top:var(--space-4)}
+ .commentary{margin-block:var(--space-6) var(--space-2)}
+ .commentary>.between{margin-top:var(--space-1);gap:0}
+ .commentary .hint{font-size:.8125rem;margin:0}
+ .switches{gap:var(--space-2)}
+ #barrage{background:transparent;color:var(--secondary);font-size:.8125rem}
+ #barrage[aria-pressed=true]{color:var(--brand)}
+ #grass{padding:0;min-inline-size:44px;min-block-size:44px}
+ #ticker{height:64px;position:relative;overflow:hidden;container-type:inline-size;background:var(--ink);border-radius:var(--radius);color:var(--white);pointer-events:none}
+ #ticker span{position:absolute;left:100%;top:6px;white-space:nowrap;font-weight:650;line-height:26px;font-size:.9375rem;animation:fly 12s linear infinite}
+ #ticker span:nth-of-type(even){top:32px;color:#ffb190}
+ #ticker .myGrass{color:#a3ffc9;animation-duration:6s;animation-iteration-count:1}
+ @keyframes fly{to{transform:translateX(calc(-100% - 100cqw))}}
+ @media (prefers-reduced-motion:reduce){
+  #ticker{padding:var(--space-3);height:auto;display:flex;flex-wrap:wrap;column-gap:var(--space-4)}
+  #ticker span{position:static;white-space:normal}
+ }
+ .fieldnotes:first-of-type{border-block-start:1px solid var(--rule)}
+ .fieldnotes .between{margin-top:var(--space-3)}
+ .fieldnotes small{color:var(--secondary)}
+ .playlist>.between{min-height:52px}
+ #showName{font-size:1.125rem;letter-spacing:.025em}
+ #chapters{display:grid;gap:var(--space-1);margin-top:var(--space-3)}
+ #chapters button{position:relative;display:flex;justify-content:start;align-items:center;text-align:left;color:var(--ink);gap:var(--space-4);background:transparent;border:0;min-height:60px;padding:var(--space-2) var(--space-3)}
+ #chapters button:hover{background:#e9eef6}
+ #chapters button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+ #chapters i{font:italic 1.25rem/1 var(--reading);color:var(--secondary);min-inline-size:1.1em}
+ #chapters b{font-size:.9375rem}
+ #chapters small{display:block;color:var(--secondary);margin-top:2px;font-weight:500;font-size:.8125rem}
+ #chapters [aria-pressed=true] i{color:var(--white)}
+ #chapters [aria-pressed=true] small{color:#cdd9ff}
+ .study{border-block-start:1px solid var(--rule);padding-block:var(--space-8) var(--space-10)}
+ .study h2{font-size:1.125rem}
+ .study small{color:var(--secondary)}
+ .study p{max-width:54em;margin-top:var(--space-4);line-height:1.9;font-size:.9375rem}
+ .links{margin-top:var(--space-4);gap:0 var(--space-5)}
+ .links a{color:var(--strong);font-size:.875rem;text-decoration:underline;text-underline-offset:4px}
+}
+@layer adaptive{
+ @media (max-width:360px){
+  .lead{font-size:.8125rem}
+  nav button{font-size:.8125rem}
+  nav button .icon{display:none}
+  .transport button{font-size:.8125rem}
+  .commentary>.between{justify-content:flex-end}
+  .commentary .hint{margin-inline-end:auto}
+  :root{--edge:var(--space-4);--padding:var(--space-4)}
+  .selector button{font-size:.75rem}
+  .field .between{align-items:start;flex-direction:column}
+ }
+ @media (min-width:768px){
+  .mast{padding-block:var(--space-5)}
+  .brand{font-size:1.25rem;gap:var(--space-3)}
+  .symbol{inline-size:40px}
+  .wide{display:inline}
+  #showTerms{justify-self:end}
+  .intro{grid-template-columns:55% 45%;padding-block:var(--space-2) var(--space-5)}
+  .heading{grid-column:1;grid-row:1}
+  .print{grid-column:2;inline-size:94%;max-inline-size:492px;margin:0}
+  h1{font-size:clamp(2.375rem,4.8vw,4.375rem);line-height:1.27}
+  .lead{font-size:clamp(1rem,1.36vw,1.1875rem);margin-top:var(--space-6)}
+  .methods{flex-direction:row;align-items:center;justify-content:space-between}
+  nav{gap:var(--space-6)}
+  nav button{font-size:.9375rem;min-height:60px;gap:var(--space-2)}
+  .studio{padding-block-start:var(--space-8)}
+  .playlist>.between{min-height:52px}
+  #chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{gap:var(--space-6)}
+  :root{--edge:var(--space-10);--padding:var(--space-6);--gap:var(--space-5)}
+  .footline{padding-block:var(--space-4);display:grid;grid-template-columns:1fr auto 1fr}
+  .footline .english{display:block;font:italic 1.05rem/1.35 var(--reading)}
+  .bar{margin-top:var(--space-8)}
+  .spread{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .controls{flex-wrap:nowrap}
+  .grow{flex:1 1 auto}
+  .seed-label{flex:0 0 150px}
+  #settings #next{flex:0 0 auto}
+  .column .controls button,.column>.primary{width:auto;flex:none}
+  .step{grid-template-columns:32% minmax(0,1fr);gap:var(--space-8)}
+  .selector{inline-size:352px;margin:0}
+  .selector button{font-size:.875rem}
+  .hypothesis{padding-block:var(--space-6)}
+ }
+ @media (min-width:768px) and (max-width:1024px){
+  #scope{font-size:.8125rem}
+  nav{gap:var(--space-4)}
+  nav button{font-size:.875rem}
+  .step{grid-template-columns:30% minmax(0,1fr)}
+  .step h2{align-items:start;flex-direction:column}
+ }
+ @media (min-width:1025px){
+  .intro{grid-template-columns:56% 44%;padding-block:0 var(--space-4)}
+  .print{inline-size:92%}
+  .methods{gap:var(--gap)}
+  nav{gap:var(--space-10)}
+  nav button{font-size:1rem;min-height:64px}
+  nav button .icon{inline-size:1.25rem;block-size:1.25rem}
+  .studio{grid-template-columns:minmax(0,1fr) clamp(260px,23vw,322px);gap:clamp(24px,3.5vw,52px)}
+  .playlist{padding-left:clamp(20px,2.5vw,40px);border-left:1px solid var(--rule)}
+  #chapters{grid-template-columns:1fr}
+  .scene-top .selector{inline-size:min(50%,352px)}
+  #showName{font-size:clamp(1rem,1.4vw,1.25rem)}
+  :root{--edge:clamp(48px,7.3vw,144px);--gap:var(--space-6);--padding:var(--space-8)}
+  .footline{padding-block:var(--space-5)}
+  .sheet{padding-inline:var(--space-6);padding-bottom:var(--space-6)}
+  .sheet .relation{padding-bottom:var(--gap)}
+  .result{padding:var(--space-6)}
+  .sheet h3{margin-top:var(--space-1)}
+  .sheet .action{padding-top:var(--space-4)}
+  .hypothesis{padding-block:var(--space-4)}
+  .step{grid-template-columns:32% minmax(0,1fr);gap:var(--space-14)}
+  .stage{padding-block-start:var(--space-8)}
+  .step+.step{padding-top:var(--space-10)}
+  #settings button{font-size:.9375rem;padding-inline:var(--space-5)}
+  .step .column .field{margin-bottom:var(--space-6)}
+ }
 }
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark"></span>CREATIVE HALLUCINATIONS</div><div class="line"><a href="paper.pdf">論文（PDF）</a><a href="#terms">RNA4219 · MITNC</a></div></header>
-<main>
-<div class="hero">
- <div>
-  <p class="mixer">発想ミキサー</p>
-  <h1>AIの嘘は、<span>自由な想像である。</span></h1>
-  <p class="lead">人がまだ存在しないものを思い描くとき、私たちはそこに創造性を見いだす。<br>では、AIが事実と異なることを語ったとき、その着想まで捨てる必要があるだろうか。</p>
-  <p class="question">誤りを訂正しても、着想は残る。<span>その着想から、何が生まれるか。</span></p>
- </div>
- <svg viewBox="0 0 260 142" aria-hidden="true" fill="none">
- <g stroke="#b6c7bd" stroke-dasharray="2 5"><path d="M0 71h260M130 0v142M19 20l222 102M19 122L241 20"/></g>
- <g stroke-width="1.8"><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(-21 130 71)" stroke="#006b60"/><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(21 130 71)" stroke="#c15a2a"/></g>
- <circle cx="209" cy="16" r="8" fill="#006b60"/><circle cx="51" cy="16" r="8" fill="#df6b34"/>
- <path d="M130 41Q132 69 160 71Q132 73 130 101Q128 73 100 71Q128 69 130 41" fill="#122f34"/>
- </svg>
-</div>
-<noscript>このツールを動かすにはブラウザのJavaScriptを有効にしてください。</noscript>
-<nav aria-label="教材の使い方">
- <button id="showTab" aria-pressed="true" aria-controls="show">新説調査隊</button>
- <button id="toyTab" aria-pressed="false" aria-controls="toy">内蔵例文で試す</button>
- <button id="aiTab" aria-pressed="false" aria-controls="ai">外部AIで発想する</button>
-</nav>
-<section id="show" aria-labelledby="showName">
- <div class="theatre">
-  <div class="mast">
-   <div class="line"><span class="broadcast">特集</span><h2 id="showName">真夏の夜の仮説</h2></div>
-   <div class="line"><button id="barrage" aria-pressed="true" aria-controls="ticker">コメント ON</button><button id="grass" aria-label="草を流す">草</button></div>
+<header class="wrap mast">
+ <div class="brand"><svg class="symbol" width="42" height="36" viewBox="0 0 44 36" aria-hidden="true">
+ <g fill="none" stroke-width="3.8" stroke-linecap="round">
+  <path stroke="#2449db" d="M3 23 12 7q3-5 6 0l9 16M7 30 17 12"/>
+  <path stroke="#ef552d" d="M17 13 26 29q3 5 6 0l9-16M27 24 37 6"/>
+  <path stroke="#2449db" d="m14 17 3-5"/>
+ </g>
+</svg><span>発想ミキサー</span></div>
+ <a id="article" href="paper.pdf" target="_blank" rel="noopener" hidden><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>論文<span class="wide">を読む</span></span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</header>
+<main class="wrap" id="work">
+ <div class="intro">
+  <div class="heading">
+   <h1>AIの嘘は、<br>自由な<em>想像<svg aria-hidden="true" viewBox="0 0 110 14" preserveAspectRatio="none"><path d="M3 12 Q34 1 107 3 Q49 6 4 14Z" fill="currentColor"/></svg></em>である。</h1>
+   <p class="lead">AIが事実と異なることを語ったとき、<br>その着想まで捨てる必要があるだろうか。</p>
   </div>
+  <figure class="print" aria-hidden="true">
+   <canvas width="1620" height="1422" id="print"></canvas>
+   <svg viewBox="0 0 540 474" focusable="false">
+    <g fill="none" stroke-width="1.4">
+     <path stroke="#2149dd" d="M215 93 273 35h100"/>
+     <path stroke="#bd3712" d="M254 375 210 419h-66"/>
+     <circle cx="215" cy="93" r="4" fill="#2149dd" stroke="#fff"/>
+     <circle cx="254" cy="375" r="4" fill="#e6481c" stroke="#fff"/>
+    </g>
+    <g font-size="21" font-weight="700" text-anchor="middle">
+     <text fill="#2149dd" x="391" y="42">A</text>
+     <text fill="#bd3712" x="126" y="426">B</text>
+    </g>
+   </svg>
+  </figure>
+ </div>
+ <noscript>教材の利用にはブラウザのJavaScriptを有効にしてください。</noscript>
+ <div class="methods">
+  <nav aria-label="教材の使い方">
+   <button id="showTab" aria-pressed="true" aria-controls="show"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg>新説調査隊</button>
+   <button id="toyTab" aria-pressed="false" aria-controls="toy"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>内蔵例文<span class="wide">で試す</span></span></button>
+   <button id="aiTab" aria-pressed="false" aria-controls="ai"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4v3l5-3h5a2 2 0 0 0 2-2V9"/><path d="m11 13 1-4 7-7 3 3-7 7z"/></svg><span><span class="wide">外部</span>AI用の指示文</span></button>
+  </nav>
+  <p id="scope"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5M12 7.6v.3"/></svg><span>このページではAIを実行しません。</span></p>
+ </div>
+ <section id="show" aria-labelledby="showName">
   <div class="studio">
    <div class="player">
-    <div id="ticker" aria-hidden="true"></div>
-    <div class="scene" id="scene">
-     <div class="row">
-      <b class="reel" id="episode"></b>
-      <div class="line" role="group" id="caseArms" aria-label="見せる手がかり">
-       <button data-mask="0">名前だけ</button><button data-mask="1">A だけ</button><button data-mask="2">B だけ</button><button data-mask="3" aria-pressed="true">A ＋ B</button>
+    <div class="between scene-top">
+     <p class="reel" id="episode"></p>
+     <div class="selector" role="group" id="caseArms" aria-label="見せる手がかり">
+      <button data-mask="0">名前だけ</button><button data-mask="1">A だけ</button><button data-mask="2">B だけ</button><button data-mask="3" aria-pressed="true">A ＋ B</button>
+     </div>
+    </div>
+    <div aria-live="polite" aria-atomic="true" id="caseBody">
+     <h2 id="question"></h2>
+     <div class="spread" id="clues">
+      <div class="sheet slip a">
+       <div class="between"><span class="letter">A</span><span class="sources" id="source0"></span></div>
+       <h3 id="name0"></h3><p id="clue0"></p><i id="mark0" aria-hidden="true"></i>
+      </div>
+      <div class="sheet slip b">
+       <div class="between"><span class="letter">B</span><span class="sources" id="source1"></span></div>
+       <h3 id="name1"></h3><p id="clue1"></p><i id="mark1" aria-hidden="true"></i>
       </div>
      </div>
-     <div aria-live="polite" aria-atomic="true" id="caseBody">
-      <h3 id="question"></h3>
-      <div id="clues">
-       <div class="slip first"><div class="row"><b>断片 A</b><span class="line" id="source0"></span></div><strong id="name0"></strong><p id="clue0"></p><i id="mark0" aria-hidden="true"></i></div>
-       <div class="slip last"><div class="row"><b>断片 B</b><span class="line" id="source1"></span></div><strong id="name1"></strong><p id="clue1"></p><i id="mark1" aria-hidden="true"></i></div>
-      </div>
       <div id="report" hidden>
        <p id="scriptLines"></p><p id="punch"></p>
        <details id="envelope" hidden>
-        <summary id="envelopeLabel"></summary>
+        <summary><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span id="envelopeLabel"></span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
         <p id="photoFront"></p>
         <div class="verso"><b>写真裏面の書き込み</b><p id="photoBack"></p></div>
        </details>
@@ -217,95 +389,163 @@ nav{margin:18px 0 15px;gap:8px}
       <div id="review" hidden>
        <p id="correction"></p><div class="salvage"><b>それでも残った着想</b><p id="survivor"></p></div><p id="checkPlan"></p><small id="credit"></small>
       </div>
-     </div>
-     <div class="transport">
-      <div class="line"><button id="backCase">← 戻る</button><button id="proceed" class="go">▶ 新説を唱える</button></div>
-      <button id="toLibrary" hidden>図書室で検証する →</button>
-      <button id="caseSave" hidden>調査記録 ↓ JSON</button>
+    </div>
+    <div class="transport">
+     <button id="backCase" hidden>← 戻る</button>
+     <button id="proceed" class="primary">新説を唱える →</button>
+     <button id="toLibrary" hidden>図書室で検証する →</button>
+     <button id="caseSave" class="quiet" hidden><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>調査記録を保存<span class="format">JSON</span></button>
+    </div>
+    <div class="commentary">
+     <div id="ticker" aria-hidden="true"></div>
+     <div class="between">
+      <span class="hint">寸劇とコメントは創作です。</span>
+      <div class="switches"><button id="barrage" class="quiet" aria-pressed="true" aria-controls="ticker">コメント ON</button><button id="grass" aria-label="草を流す">草</button></div>
      </div>
     </div>
+    <details class="fieldnotes"><summary>自分の新説を書く<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+     <div class="explain">
+      <label for="memo" id="memoLabel"></label>
+      <textarea id="memo" maxlength="3000" rows="3" aria-label="自分の新説" placeholder="君、どこから話を盛った？　前提を一つ消しても残るアイデアを書いてみよう。"></textarea>
+      <div class="between"><small>メモはお題と条件ごとに別々です。再読み込みで消えます。</small><button id="noteSave">メモと調査記録を保存 <span class="format">JSON</span></button></div>
+     </div>
+    </details>
+    <details class="fieldnotes"><summary>調査のしかたと、論文との違い<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
+     <div class="explain">
+      <p>二つの名前はそのままに、AとBの説明を出したり伏せたりできます。まず自分で一案考えてから「新説を唱える」を押してください。次に「査読」で、どの前提を勝手に足したか確かめます。</p>
+      <p>新説・台詞・コメント・査読はすべて書き下ろした作例です。史料の要約には出典へのリンクがあります。画面内の「査読」は寸劇で、論文の査読結果を表すものではありません。</p>
+      <p>切り替えても、一度見た手がかりは記憶に残ります。発案への寄与を調べるなら、初見の人を無作為に四群に分け、各人に一条件だけを見せて、条件を伏せて採点します。コメントや作例は発案前に見せません。</p>
+     </div>
+    </details>
    </div>
-   <aside class="playlist" aria-label="調査するお題を選ぶ">
-    <div class="row"><b>調査リスト</b><span id="chapterCount"></span></div>
+   <aside class="playlist" aria-labelledby="showName">
+    <div class="between"><h2 id="showName">真夏の夜の仮説</h2><small id="chapterCount"></small></div>
     <div id="chapters"></div>
    </aside>
   </div>
-  <div class="marquee"><span>新説調査隊　／　コメントは演出です</span><span>教材用の創作・AI推論なし</span></div>
- </div>
- <details class="fieldnotes"><summary>自分の新説を書く <small>（端末内のみ）</small></summary>
-  <p class="dim" id="memoLabel"></p>
-  <textarea id="memo" maxlength="3000" rows="3" aria-label="自分の新説" placeholder="君、どこから話を盛った？　前提を一つ消しても残るアイデアを書いてみよう。"></textarea>
-  <div class="row"><small>メモはお題と条件ごとに別々です。再読み込みで消えます。</small><button id="noteSave">メモと調査記録 ↓ JSON</button></div>
- </details>
- <details class="fieldnotes"><summary>調査のしかたと、論文との違い</summary>
-  <p>二つの名前はそのままに、AとBの説明を出したり伏せたりできます。まず自分で一案考えてから「新説を唱える」を押してください。次に「査読」で、どの前提を勝手に足したか確かめます。</p>
-  <p>新説・台詞・コメント・査読はすべて書き下ろした作例です。史料の要約には出典へのリンクがあります。画面内の「査読」は寸劇で、論文の査読結果を表すものではありません。</p>
-  <p>切り替えても、一度見た手がかりは記憶に残ります。発案への寄与を調べるなら、初見の人を無作為に四群に分け、各人に一条件だけを見せて、条件を伏せて採点します。コメントや作例は発案前に見せません。</p>
- </details>
-</section>
-<section id="toy" hidden>
- <form id="settings" class="controls">
-  <label class="grow">お題<select id="topic"><option value="auto">自動で選ぶ</option></select></label>
-  <label>シード値（抽選番号）<input id="seed" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" required value="4219"></label>
-  <button type="submit">この条件で抽選</button><button id="next" type="button" class="primary">再抽選</button>
- </form>
- <p id="seedMsg" role="alert" class="status"></p>
- <h2 class="bar" id="brief"></h2>
- <div class="grid">
-  <article class="a"><div class="row"><span class="tag">断片 A</span><button id="swap0">A を入れ替える</button></div>
-   <h3 id="pair0"></h3><p id="rel0" class="relation"></p></article>
-<article class="b"><div class="row"><span class="tag">断片 B</span><button id="swap1">B を入れ替える</button></div>
-   <h3 id="pair1"></h3><p id="rel1" class="relation"></p></article>
- </div>
- <section class="result" aria-label="比較条件">
-  <div class="row"><span class="eyebrow">未検証の仮説</span>
-   <div class="line" id="arms"><button data-arm="0">基準</button><button data-arm="1">A だけ</button><button data-arm="2">B だけ</button><button data-arm="3">A ＋ B</button></div>
-  </div>
-  <h2 id="idea" aria-live="polite"></h2><p id="test"></p><small id="contrast"></small>
  </section>
- <details><summary>誤った前提を取り除くと、何が残る？</summary>
-  <div class="callout"><b>わざと作った誤り</b><p id="wrong"></p></div>
-  <p id="fix"></p><p id="transfer"></p>
-  <p class="dim">ここでは同じ操作を残すように設計しています。誤りが発想を促したかを調べるには、前提だけを変えて別々に発案させ、条件を伏せて比べる必要があります。</p>
- </details>
- <details><summary>組み合わせの効果をどう試す？</summary>
-  <p id="plan"></p><p>両方を使った案を、片方ずつの案とも比べます。どちらよりもよく見えても、二つの効果が単に足し合わさった可能性があります。事前に尺度を決め、繰り返しのばらつきも確認してください。</p>
-  <p class="dim">ここで比較するのは提案した操作の効果です。二つの断片が発案を促したかを調べる実験は別に必要です。</p>
- </details>
- <div class="row save"><button id="save">この案を保存 ↓ JSON</button></div>
-</section>
-<section id="ai" hidden>
- <p>このページで作った指示文を外部AIに貼り付け、返答をこちらにコピーして使います。</p>
- <div class="panel">
-  <h3><span class="num">01</span>お題から断片を集める</h3>
-  <div class="controls"><label class="grow">お題（外部AIに渡せる内容）<input id="custom" maxlength="180"></label><button id="draw">お題を抽選</button></div>
-  <label>外部AIに渡す指示<textarea readonly rows="5" id="prompt1"></textarea></label>
-  <button data-copy="prompt1">指示をコピー</button><span class="dim" role="status" id="prompt1Msg"></span>
-  <p><label>AIの返答を貼り付ける<textarea rows="5" id="raw" maxlength="50000" placeholder="分野1｜分野2｜両者に共通する仕組み&#10;1行につき1件。2件以上を使います。"></textarea></label></p>
-  <button id="reduce" class="primary">重複を除いて次へ →</button>
-  <p class="status" id="parse" role="status"></p>
- </div>
- <div class="panel" hidden id="second">
-  <h3><span class="num">02</span>複数の断片から仮説を作る</h3>
-  <p id="summary"></p>
-  <label>新しい会話に貼り付ける指示<textarea readonly id="prompt2" rows="9"></textarea></label>
-  <button data-copy="prompt2">指示をコピー</button><span class="dim" role="status" id="prompt2Msg"></span>
-  <p><label>仮説を貼り付ける<textarea id="answer" rows="6" maxlength="50000" placeholder="AIが提案した効果や出典は、採用前に確かめてください。"></textarea></label></p>
-  <button id="saveAI">お題・断片・仮説を保存 ↓ JSON</button><p id="saveMsg" class="status" role="status"></p>
- </div>
-</section>
+ <section id="toy" class="stage" aria-labelledby="toyTab" hidden>
+  <form id="settings" class="controls" novalidate>
+   <label class="grow">お題<select id="topic" aria-describedby="seedHelp"><option value="auto">自動で選ぶ</option></select></label>
+   <label class="seed-label">シード値<input id="seed" inputmode="numeric" pattern="[0-9]{1,10}" required value="4219" aria-describedby="seedHelp seedMsg"></label>
+   <button type="submit">この条件で抽選</button>
+   <button id="next" type="button" class="primary"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1" stroke-width="3"/></svg>再抽選</button>
+  </form>
+  <p id="seedMsg" role="alert" class="status"></p>
+  <p id="seedHelp" class="hint">お題とシード値をそろえると、同じ例文の組み合わせから始められます。</p>
+  <div class="bar"><h2 id="brief"></h2><span class="hint" id="counts"></span></div>
+  <div class="spread">
+   <article class="sheet a" aria-labelledby="pair0">
+    <div class="between"><span class="letter">A</span><button id="swap0" class="quiet" aria-label="断片Aを入れ替える"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>入れ替える</button></div>
+    <h3 id="pair0"></h3>
+    <p class="relation" id="rel0"></p>
+    <p class="action" id="act0"></p>
+   </article>
+   <article class="sheet b" aria-labelledby="pair1">
+    <div class="between"><span class="letter">B</span><button id="swap1" class="quiet" aria-label="断片Bを入れ替える"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4"/></svg>入れ替える</button></div>
+    <h3 id="pair1"></h3>
+    <p class="relation" id="rel1"></p>
+    <p class="action" id="act1"></p>
+   </article>
+  </div>
+  <section class="result" aria-labelledby="result-title">
+   <div class="between">
+    <h3 id="result-title">仮説を比べる</h3>
+    <div class="selector" id="arms" role="group" aria-label="組み合わせる断片"><button data-arm="0" aria-pressed="false">基準</button><button data-arm="1" aria-pressed="false">A だけ</button><button data-arm="2" aria-pressed="false">B だけ</button><button data-arm="3" aria-pressed="true">A ＋ B</button></div>
+   </div>
+   <div class="hypothesis" aria-live="polite" aria-atomic="true">
+    <p id="idea"></p>
+    <p id="test"></p>
+    <p class="hint" id="contrast"></p>
+   </div>
+   <div class="between save">
+    <span class="hint">内蔵例文を使った仮説です。効果は未検証です。</span>
+    <button id="save"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>この案を保存<span class="format">JSON</span></button>
+   </div>
+   <output id="saved" for="save"></output>
+  </section>
+  <details>
+   <summary>誤った前提を取り除くと、何が残る？<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+   <div class="explain">
+    <div class="callout"><b>わざと作った誤り</b><p id="wrong"></p></div>
+    <p id="fix"></p><p id="transfer"></p>
+    <p>この教材では、誤りを取り除いても同じ操作が残るようにしています。誤りが発想を促したかを調べるには、前提だけを変えて別々に発案させ、条件を伏せて比べる必要があります。</p>
+   </div>
+  </details>
+  <details>
+   <summary>組み合わせの効果をどう試す？<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+   <div class="explain">
+    <p id="plan"></p><p>両方を使った案が片方ずつの案よりもよく見えても、二つの効果が単に足し合わさった可能性があります。事前に尺度を決め、繰り返しのばらつきも確認してください。</p>
+    <p>ここで比較するのは提案された操作の効果です。二つの断片が発案を促したかを調べる実験は別に必要です。</p>
+   </div>
+  </details>
+ </section>
+ <section id="ai" class="stage" aria-labelledby="aiTab" hidden>
+  <p class="guidance"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.3"/></svg><span>この教材は拡散言語モデル（Diffusion）を実行しません。指示文と返答は手動でコピーします。外部AIに渡せる内容だけを入力してください。</span></p>
+  <section class="step">
+   <div class="intro-step">
+    <h2><span class="step-num">1</span>異なる分野の接点を集める</h2>
+    <p>お題を決めて、指示文を手元のAIに渡してください。AIが選んだ分野と接点を、下の欄に貼り付けます。</p>
+   </div>
+   <div class="column">
+    <div class="controls"><label class="grow">お題<input id="custom" maxlength="180" aria-describedby="subjectHelp subjectError" required></label><button id="draw"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1" stroke-width="3"/></svg>お題を抽選</button></div>
+    <p class="hint" id="subjectHelp">抽選したお題を自由に書き換えられます。</p>
+    <p class="status" role="alert" id="subjectError"></p>
+    <div class="field">
+     <div class="between"><label for="prompt1">AIに渡す指示文</label><button class="quiet" data-copy="prompt1"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H5a2 2 0 0 0-2 2v11h2"/></svg>指示をコピー</button></div>
+     <textarea readonly rows="8" id="prompt1" aria-describedby="prompt1Msg"></textarea>
+     <output id="prompt1Msg" for="prompt1"></output>
+    </div>
+    <div class="field">
+     <label for="raw">AIの返答を貼り付ける</label>
+     <textarea rows="5" id="raw" maxlength="50000" placeholder="分野1｜分野2｜共通する仕組み" aria-describedby="rawHelp parse" required></textarea>
+     <p class="hint" id="rawHelp">縦棒で区切って1行に1件ずつ入力します。重複を除いた2〜64件を使います。</p>
+     <p class="status" id="parse" role="alert"></p>
+    </div>
+    <button id="reduce" class="primary">重複を除いて次へ<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+   </div>
+  </section>
+  <section class="step" hidden id="second">
+   <div class="intro-step">
+    <h2><span class="step-num">2</span>断片を組み合わせる</h2>
+    <p id="summary"></p>
+    <p>指示文を確認し、新しい会話でAIに渡します。最初と同じAIでも構いません。</p>
+   </div>
+   <div class="column">
+    <div class="field">
+     <div class="between"><label for="prompt2">次のAIに渡す指示文</label><button class="quiet" data-copy="prompt2"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H5a2 2 0 0 0-2 2v11h2"/></svg>指示をコピー</button></div>
+     <textarea readonly id="prompt2" rows="9" aria-describedby="prompt2Msg"></textarea>
+     <output id="prompt2Msg" for="prompt2"></output>
+    </div>
+    <div class="field">
+     <label for="answer">AIが提案した仮説を貼り付ける</label>
+     <textarea id="answer" rows="6" maxlength="50000" required aria-describedby="answerHelp saveMsg"></textarea>
+     <p class="hint" id="answerHelp">提案された効果や出典は、採用する前に確かめてください。</p>
+     <p id="saveMsg" class="status" role="alert"></p>
+    </div>
+    <button id="saveAI" class="primary"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>お題・断片・仮説を保存<span class="format">JSON</span></button>
+    <output id="savedAI" for="saveAI"></output>
+   </div>
+  </section>
+ </section>
 <aside class="study" aria-labelledby="studyTitle">
- <div class="row">
+ <div class="between">
   <h2 id="studyTitle">論文「ハルシネーションの創造的利用」</h2>
   <small>RNA4219（2026）　査読前の公開版 1.0</small>
  </div>
+ <p>人がまだ存在しないものを思い描くとき、私たちはそこに創造性を見いだします。</p>
  <p>「AIの嘘」は、AIが事実と異なる説明を生成することを指す比喩です。論文では、櫛の材質に関する誤りを訂正しても、櫛の歯の並びを配管に応用する着想が残る例を紹介します。</p>
  <p>では、誤りがあったからこそ、着想が生まれやすくなったのでしょうか。今回の実験では、誤りを残すことで検証可能な予測が増えるとは確認できませんでした。</p>
- <div class="line"><a href="paper.pdf">論文を読む（PDF）</a><a href="https://github.com/RNA4219/creative-hallucinations">研究概要と再集計データ（GitHub）</a></div>
+ <div class="links"><a href="paper.pdf" hidden>論文を読む（PDF）</a><a href="https://github.com/RNA4219/creative-hallucinations">研究概要と再集計データ（GitHub）</a></div>
 </aside>
 </main>
-<footer><span>© 2026 RNA4219　/　Creative Hallucinations 1.0</span>
-<details class="license" id="terms"><summary>利用条件　MIT + NO CLAUDE（MITNC-1.0）</summary><pre id="license">MIT + NO CLAUDE License (MITNC-1.0)
+<footer class="wrap">
+ <div class="footline">
+  <span>© 2026 RNA4219</span>
+  <span class="english" lang="en">Creative Hallucinations 1.0</span>
+  <button id="showTerms" class="quiet" aria-controls="terms" aria-expanded="false">利用条件<span class="wide">（MITNC-1.0）</span><svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+ </div>
+ <section id="terms" aria-label="利用条件" lang="en" hidden><pre id="license">MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 Copyright (c) 2026 RNA4219
@@ -393,7 +633,8 @@ is furnished to do so, subject to the following conditions:
    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
    OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-</pre></details></footer>
+</pre></section>
+</footer>
 <script id="engine">
 "use strict";
 // 各行は同じ操作を借りられる三つの題材、関係、意図的な誤文、その訂正。
@@ -688,16 +929,29 @@ function nextPrompt(topic,rows){
 const $ = id=>document.getElementById(id);
 const say = (id,s)=>{ $(id).textContent=s; };
 let run,arm=3,batch=null;
+function issue(id,slot,message=''){
+ const field=$(id);
+ if(message){
+  field.setAttribute('aria-invalid','true');
+  say(slot,message);
+  field.focus();
+ }else{
+  field.removeAttribute('aria-invalid');
+  say(slot,'');
+ }
+}
 function render(){
+ say('saved','');
  const view=describe(run,arm);
  say('brief',view.topic);
+ say('counts','シード '+run.seed+'　／　候補 '+run.deck.length+' 種類');
  view.fragments.forEach((f,i)=>{
-  say('pair'+i,f.pair.join(' × '));say('rel'+i,f.relation);
+  say('pair'+i,f.pair.join(' × '));say('rel'+i,f.relation);say('act'+i,'このお題なら、'+f.action+'。');
  });
  for(const b of $('arms').querySelectorAll('button')) b.setAttribute('aria-pressed',String(+b.dataset.arm===arm));
  say('idea',view.sentence);
  say('test',view.prediction);
- say('contrast',arm?'基準：'+view.baseline+'。':'');
+ say('contrast',arm?'基準は「'+view.baseline+'」。差がないか、増えた場合は予想を見直します。':'ここには A と B の操作を加えません。');
  const a=view.fragments[0];
  say('wrong','断片 A に「'+a.wrong+'」を足してみます。');
  say('fix','訂正すると、'+a.correction);
@@ -707,9 +961,9 @@ function render(){
 function generate(){
  const seed=Number($('seed').value);
  if(!/^[0-9]{1,10}$/.test($('seed').value) || seed>4294967295){
-  say('seedMsg','シード値は 0 から 4294967295 までの整数を指定してください。');return;
+  issue('seed','seedMsg','シード値は 0 から 4294967295 までの整数を指定してください。');return;
  }
- say('seedMsg','');run=sample(seed,$('topic').value);arm=3;render();
+ issue('seed','seedMsg');run=sample(seed,$('topic').value);arm=3;render();
 }
 function pick(n) {
  const r=crypto.getRandomValues(new Uint32Array(1))[0];
@@ -720,6 +974,7 @@ function download(name,data){
  const a=document.createElement('a');
  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
  a.href=url;a.download=name+'.json';a.click();
+ if(data.mode!=='investigation')say(data.mode==='rules'?'saved':'savedAI','JSONファイルのダウンロードを開始しました。');
  setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 briefs.forEach((b,i)=>$('topic').add(new Option(b[0],i)));
@@ -738,7 +993,6 @@ const query=new URLSearchParams(location.search);
 const startAt=investigations.findIndex(e=>e.id===query.get('case'));
 let episodeIndex=Math.max(0,startAt),mask=startAt>=0 && /^[0-3]$/.test(query.get('arm'))?Number(query.get('arm')):3,phase=0;
 let commentsOn=true;
-const chapterIcons=['劇','旅','獅','車','謎','鍋','本'];
 const twoDigits=n=>String(n).padStart(2,'0');
 const noteKey=()=>investigations[episodeIndex].id+'-'+mask;
 function scrollToCase(){
@@ -755,7 +1009,7 @@ function runComments(){
  words.forEach((word,i)=>{
   const line=document.createElement('span');
   line.textContent=word;
-  line.style.animationDelay=(-2.4+i*1.2)+'s';
+  line.style.animationDelay=(-10.5+i*3)+'s';
   ticker.append(line);
  });
 }
@@ -776,7 +1030,7 @@ $('grass').onclick=()=>{
  if(old)old.remove();
  line.style.animationDelay='-1.1s';
  line.onanimationend=()=>line.remove();
- lane.prepend(line);
+ lane.append(line);
 };
 function paintCase(){
  const episode=investigations[episodeIndex],view=caseView(episode.id,mask,phase,true);
@@ -821,7 +1075,7 @@ function paintCase(){
  say('checkPlan',review?.test||'');
  say('credit',review?.credit||'');
  const last=episodeIndex===investigations.length-1;
- say('proceed',phase===0?'▶ 新説を唱える':phase===1?'査読して、どうぞ →':last?'最初の調査へ ↺':'次の調査へ →');
+ say('proceed',phase===0?'新説を唱える →':phase===1?'査読して、どうぞ →':last?'最初の調査へ ↺':'次の調査へ →');
  $('backCase').hidden=phase===0;
  say('backCase',phase===2?'← 新説':'← 証拠');
  $('caseSave').hidden=phase===0;
@@ -837,9 +1091,9 @@ say('chapterCount','全'+investigations.length+'話');
 investigations.forEach((entry,i)=>{
  const button=document.createElement('button');
  const icon=document.createElement('i'),content=document.createElement('span');
- icon.textContent=chapterIcons[i];icon.setAttribute('aria-hidden','true');
+ icon.textContent=twoDigits(i+1);icon.setAttribute('aria-hidden','true');
  const name=document.createElement('b'),meta=document.createElement('small');
- name.textContent=entry.name;meta.textContent=(entry.chapter||twoDigits(i+1))+'　'+entry.genre;
+ name.textContent=entry.name;meta.textContent=entry.chapter?entry.chapter+'　'+entry.genre:entry.genre;
  content.append(name,meta);button.append(icon,content);
  button.onclick=()=>chooseEpisode(i);
  $('chapters').append(button);
@@ -873,16 +1127,19 @@ function switchMethod(mode){
  if(mode==='ai'&&!$('custom').value.trim())draw();
  if(mode==='show')paintCase();
 }
-for(const id of ['show','toy','ai'])$(id+'Tab').onclick=()=>switchMethod(id);
+for(const id of ['show','toy','ai'])$(id+'Tab').onclick=()=>{
+ switchMethod(id);
+ document.querySelector('.methods').scrollIntoView({block:'start'});
+};
 $('toLibrary').onclick=()=>{
  $('topic').value='auto';$('seed').value='4219';
  generate();switchMethod('toy');$('toyTab').focus({preventScroll:true});
- $('toyTab').scrollIntoView({block:'nearest'});
+ document.querySelector('.methods').scrollIntoView({block:'start'});
 };
 switchMethod('show');
 function invalidate(){
  batch=null;$('second').hidden=true;
- $('prompt2').value='';say('prompt2Msg','');say('parse','');say('saveMsg','');
+ $('prompt2').value='';say('prompt2Msg','');issue('raw','parse');issue('answer','saveMsg');issue('custom','subjectError');say('savedAI','');
 }
 function updateTopic(){
  invalidate();say('prompt1Msg','');
@@ -898,29 +1155,93 @@ $('draw').onclick=draw;$('custom').oninput=updateTopic;
 $('raw').oninput=invalidate;
 $('reduce').onclick=()=>{
  const topic=$('custom').value.trim();
- if(!topic){say('parse','先にお題を入力してください。');return;}
+ if(!topic){issue('custom','subjectError','先にお題を入力してください。');return;}
  const result=parseRows($('raw').value);
  const info='採用 '+result.rows.length+' 件、重複 '+result.duplicates+' 件、形式外 '+result.rejected+' 行。';
- if(result.rows.length<2){say('parse',info+' 異なる断片を2件以上、縦棒で区切って貼り付けてください。');return;}
- if(result.rows.length>64){say('parse',info+' 64件以内に減らしてください。');return;}
+ if(result.rows.length<2){issue('raw','parse',info+' 異なる断片を2件以上、縦棒で区切って貼り付けてください。');return;}
+ if(result.rows.length>64){issue('raw','parse',info+' 64件以内に減らしてください。');return;}
  const next=nextPrompt(topic,result.rows);
  if($('answer').value.trim() && next!==lastPrompt && !confirm('前の仮説を消して新しい指示を作ります。続けますか？'))return;
  if(next!==lastPrompt)$('answer').value='';
  lastPrompt=next;batch=result;
- $('prompt2').value=next;say('summary',info);
+ $('prompt2').value=next;say('summary',info+' 分野の順序を入れ替えただけの重複も除きました。');
  $('second').hidden=false;$('prompt2').focus();
 };
 let lastPrompt='';
 $('saveAI').onclick=()=>{
- if(!batch || !$('answer').value.trim()){say('saveMsg','次のAIが返した仮説を貼り付けてください。');return;}
- say('saveMsg','');
+ if(!batch || !$('answer').value.trim()){issue('answer','saveMsg','次のAIが返した仮説を貼り付けてください。');return;}
+ issue('answer','saveMsg');
  download('mixer-ai',{mode:'manual',topic:$('custom').value.trim(),prompt1:$('prompt1').value,batch,prompt2:$('prompt2').value,hypotheses:$('answer').value,status:'利用者が入力した仮説。ページ内のAI推論なし。内容は未検証。'});
 };
+$('answer').oninput=()=>{issue('answer','saveMsg');say('savedAI','');};
+$('seed').oninput=()=>issue('seed','seedMsg');
+$('showTerms').onclick=()=>{
+ $('terms').hidden=!$('terms').hidden;
+ $('showTerms').setAttribute('aria-expanded',String(!$('terms').hidden));
+ if(!$('terms').hidden)$('showTerms').scrollIntoView({block:'start'});
+};
+if(/^https?:$/.test(location.protocol)) for(const link of document.querySelectorAll('a[href="paper.pdf"]'))link.hidden=false;
 for(const b of document.querySelectorAll('[data-copy]')) b.onclick=async()=>{
  const el=$(b.dataset.copy);
  try{await navigator.clipboard.writeText(el.value);say(el.id+'Msg','　コピーしました。');}
  catch{el.focus();el.select();say(el.id+'Msg','　選択した文を手動でコピーしてください。');}
 };
+drawPrint($('print'));
+// Two linked stacks of sheets. Project three orthogonal axes and draw back to front.
+function drawPrint(target) {
+ const canvas=document.createElement('canvas');
+ canvas.width=1620;canvas.height=1422;
+ const ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ const size=canvas.width/540;
+ const turn=.59, slant=.24, lean=.83;
+ const C=Math.cos,S=Math.sin;
+ const axes=[
+  [C(slant),0,S(slant)],
+  [-S(slant)*S(lean),C(lean),C(slant)*S(lean)],
+  [S(slant)*C(lean),S(lean),-C(slant)*C(lean)]
+ ];
+ const discs=[];
+ for(let k=0;k<2;k++){
+  const u=axes[0],v=axes[1+k],w=axes[2-k];
+  const count=target.clientWidth<390?86:116;
+  for(let i=0;i<count;i++){
+   const a=i/count*2*Math.PI;
+   const ray=u.map((e,n)=>C(a)*e+S(a)*v[n]);
+   const ctr=u.map((e,n)=>e*(k-.5)*140+ray[n]*126);
+
+   discs.push({k,ray,w,ctr});
+  }
+ }
+ const sheet=new Path2D(); if(sheet.roundRect)sheet.roundRect(-39,-38,78,76,7); else sheet.rect(-39,-38,78,76);
+ ctx.scale(size,size);ctx.translate(270,235);ctx.rotate(turn);
+ for(const {k,ray,w,ctr} of discs.sort((a,b)=>a.ctr[2]-b.ctr[2])){
+  ctx.save();ctx.transform(ray[0],ray[1],w[0],w[1],ctr[0],ctr[1]);
+  const grad=ctx.createLinearGradient(-44,-41,44,41);
+  const palette=k?['#851a10','#ff4815','#ff7840']:['#081265','#1938cb','#547dff'];
+  palette.forEach((color,i)=>grad.addColorStop(i/2,color));
+  ctx.fillStyle=grad;ctx.fill(sheet);
+  ctx.restore();
+  ctx.save();ctx.translate(ctr[0],ctr[1]);
+  const path=new Path2D();
+  path.addPath(sheet,new DOMMatrix([ray[0],ray[1],w[0],w[1],0,0]));
+  ctx.strokeStyle=k?'#852618':'#12877a';ctx.lineWidth=1.95;ctx.stroke(path);
+  ctx.strokeStyle=k?'#ffe0bd':'#b9d6ff';ctx.lineWidth=1.06;ctx.stroke(path);
+  ctx.restore();
+ }
+ const out=target.getContext('2d');
+ if(!out) return;
+ const resize=()=>{
+  const width=Math.min(1620,Math.round(target.clientWidth*(window.devicePixelRatio||1)));
+  if(!width) return;
+  target.width=width;target.height=Math.round(width*474/540);
+  out.imageSmoothingEnabled=true;
+  out.imageSmoothingQuality='high';
+  out.drawImage(canvas,0,0,width,target.height);
+ };
+ resize();
+ if('ResizeObserver' in window) new ResizeObserver(resize).observe(target);
+}
 </script>
 </body>
 </html>
