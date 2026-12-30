@@ -77,8 +77,8 @@ test('一段目には分野を指定せず、二段目には採用した断片�
 const { investigations, caseView } =
   vm.runInNewContext(engine+'\n;({investigations,caseView})');
 
-test('導入全5話の4条件を3段階で表示し、未選択の資料や先の展開を含めない', () => {
-  assert.deepEqual(Array.from(investigations,e=>e.id),['stage','vienna','lion','fuel','shelf']);
+test('導入全6話の4条件を3段階で表示し、未選択の資料や先の展開を含めない', () => {
+  assert.deepEqual(Array.from(investigations,e=>e.id),['stage','vienna','lion','crash','wok','shelf']);
   for(const e of investigations) for(let mask=0;mask<4;mask++) for(let phase=0;phase<3;phase++){
     const v=caseView(e.id,mask,phase);
     assert.equal(v.evidence.length,2);
@@ -103,7 +103,7 @@ test('炒飯は新説で初めて登場し、紀行と伝記の重なりを出�
   assert.doesNotMatch(JSON.stringify(caseView('stage',3,0)),/炒飯|チャーハン/);
   assert.match(caseView('stage',3,1).report.claim,/炒飯/);
   assert.match(caseView('vienna',3,2).review.correction,/言えない/);
-  for(const id of ['stage','vienna']){
+  for(const id of ['stage','vienna','crash']){
     for(const fragment of caseView(id,3,0).evidence){
       assert.match(fragment.url,/^https:\/\//);
       assert.ok(fragment.source);
@@ -111,10 +111,28 @@ test('炒飯は新説で初めて登場し、紀行と伝記の重なりを出�
   }
 });
 test('不正な調査対象と表示範囲を拒否し、全スクリプトの構文を検査する',()=>{
-  for(const args of [['x',3,0],['lion',4,0],['stage',2,3],['fuel',-1,2],['shelf',1.2,0]]){
+  for(const args of [['x',3,0],['lion',4,0],['stage',2,3],['crash',-1,2],['shelf',1.2,0]]){
     assert.throws(()=>caseView(...args),/調査条件/);
   }
   const scripts=Array.from(source.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g),m=>m[1]);
   assert.equal(scripts.length,2);
   new vm.Script(scripts.join('\n'));
+});
+test('第四章の車名と創作の録音名を区別し、英国側だけの別紙には事故を持ち込まない',()=>{
+  const original=caseView('crash',1,2);
+  assert.match(original.evidence[0].text,/トヨタ・センチュリー/);
+  assert.doesNotMatch(JSON.stringify(original),/センチュリオン|センチュリ音|centurions1911|tankmuseum/);
+  const uk=caseView('crash',2,2);
+  assert.match(uk.evidence[1].extra.url,/^https:\/\/centurions1911\.org\.uk\//);
+  assert.match(uk.report.scene,/あと200メートル/);
+  assert.doesNotMatch(JSON.stringify(uk),/トヨタ|黒塗り|センチュリ音|ボンゴ/);
+  assert.doesNotMatch(JSON.stringify(caseView('crash',3,0)),/センチュリ音/);
+  assert.match(caseView('crash',3,1).report.scene,/センチュリ音\.wav/);
+  assert.match(caseView('crash',3,2).review.correction,/音.*車名/);
+});
+test('師匠の検品・修理資料には架空と明記し、両方を読んだときだけ交換試験を出す',()=>{
+  for(const f of caseView('wok',3,0).evidence) assert.match(f.name,/架空/);
+  for(const arm of [0,1,2])assert.doesNotMatch(JSON.stringify(caseView('wok',arm,2)),/ダークメカ/);
+  assert.match(caseView('wok',3,1).report.scene,/ダークメカインムチャーハン師匠/);
+  assert.match(caseView('wok',3,2).review.correction,/架空/);
 });

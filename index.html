@@ -113,7 +113,7 @@ nav{margin:18px 0 15px;gap:8px}
 #clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;position:relative}
 .slip{--accent:#a23723;isolation:isolate;position:relative;overflow:hidden;color:#14182a;background:#fff4dd;border-radius:7px;padding:12px 15px 16px}
 .slip.first{--accent:#00695e;background:#e5f6ee}
-.slip .row{gap:4px}.slip b,.slip a{font-size:12px;color:var(--accent);line-height:1.6}
+.slip .row,.slip .line{gap:4px 8px}.slip b,.slip a{font-size:12px;color:var(--accent);line-height:1.6}
 .slip b{letter-spacing:.09em}.slip strong{display:block;font-size:18px;margin:7px 0 3px;line-height:1.4}
 .slip p{font-size:14px;line-height:1.72}.slip i{position:absolute;z-index:-1;right:0;bottom:-20px;transform:rotate(-11deg);font:900 108px/1 serif;color:var(--accent);opacity:.08}
 .slip.missing{background:#24253a;border:1px dashed #999ab9;color:white}.slip.missing b,.slip.missing p{color:var(--pale)}
@@ -130,14 +130,14 @@ nav{margin:18px 0 15px;gap:8px}
 #chapters{display:grid;gap:1px}#chapters button{min-width:0;display:flex;align-items:center;text-align:left;gap:11px;border:0;border-radius:0;padding:10px 14px}
 #chapters button[aria-pressed=true]{background:#413c54;box-shadow:inset 4px 0 var(--neon);color:var(--neon)}
 #chapters button:focus-visible{outline-offset:-4px}
-#chapters b{display:block;font-size:15px}#chapters small{display:block;font:11px/1.65 ui-monospace,monospace;color:var(--pale)}
+#chapters b{display:block;font-size:15px;text-wrap:balance}#chapters small{display:block;font:11px/1.65 ui-monospace,monospace;color:var(--pale)}
 #chapters i{display:grid;place-items:center;flex:none;font:900 20px/1 serif;width:38px;height:38px;border-radius:5px;color:var(--night);background:#a0e4d0}
 #chapters button:nth-child(even) i{background:#ffb8c2}#chapters button:nth-child(3) i{background:#f2d89c}
 .theatre #grass:disabled{opacity:.5;cursor:default}.marquee{color:var(--pale);border-top:1px solid #48435e;padding:10px 20px;font-weight:400;letter-spacing:0}
 .fieldnotes{font-size:14px}.theatre+.fieldnotes{margin-top:16px;border-top:0}
 @media(max-width:900px){
  .studio{grid-template-columns:minmax(0,1fr)}.playlist{border-left:0;border-top:1px solid #494763}
- #chapters{grid-template-columns:repeat(5,minmax(0,1fr))}#chapters i,.playlist>.row{display:none}#chapters button{padding:9px 4px;justify-content:center;text-align:center}#chapters button[aria-pressed=true]{box-shadow:inset 0 3px var(--neon)}
+ #chapters{grid-template-columns:repeat(3,minmax(0,1fr))}#chapters i,.playlist>.row{display:none}#chapters button{padding:9px 4px;justify-content:center;text-align:center}#chapters button[aria-pressed=true]{box-shadow:inset 0 3px var(--neon)}
  #chapters b{font-size:13px}#chapters small{font-size:10px}
 }
 @media(max-width:680px){
@@ -149,7 +149,7 @@ nav{margin:18px 0 15px;gap:8px}
  .slip{padding:10px 13px}.slip strong{font-size:16px;margin:3px 0}.slip p{line-height:1.55}.slip.missing p{display:none}
  .transport{gap:8px;margin:14px 0 4px}.transport .go{padding:9px 13px;font-size:14px}
  #chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:10px}
- #chapters button{border:1px solid #676480;border-radius:5px;flex:1 0 auto;padding:8px 7px}#chapters button[aria-pressed=true]{box-shadow:none;border-color:var(--neon)}#chapters small{display:none}
+ #chapters button{border:1px solid #676480;border-radius:5px;flex:1 0 auto;padding:8px 7px}#chapters button[aria-pressed=true]{box-shadow:none;border-color:var(--neon)}#chapters small{display:none}#chapters button:nth-child(4) b::before{content:"第四章　"}
  .marquee{gap:2px 12px;font-size:11px}
 }
 </style>
@@ -196,8 +196,8 @@ nav{margin:18px 0 15px;gap:8px}
      <div aria-live="polite" aria-atomic="true" id="caseBody">
       <h3 id="question"></h3>
       <div id="clues">
-       <div class="slip first"><div class="row"><b>断片 A</b><a id="source0" target="_blank" rel="noopener noreferrer"></a></div><strong id="name0"></strong><p id="clue0"></p><i id="mark0" aria-hidden="true"></i></div>
-       <div class="slip last"><div class="row"><b>断片 B</b><a id="source1" target="_blank" rel="noopener noreferrer"></a></div><strong id="name1"></strong><p id="clue1"></p><i id="mark1" aria-hidden="true"></i></div>
+       <div class="slip first"><div class="row"><b>断片 A</b><span class="line" id="source0"></span></div><strong id="name0"></strong><p id="clue0"></p><i id="mark0" aria-hidden="true"></i></div>
+       <div class="slip last"><div class="row"><b>断片 B</b><span class="line" id="source1"></span></div><strong id="name1"></strong><p id="clue1"></p><i id="mark1" aria-hidden="true"></i></div>
       </div>
       <div id="report" hidden>
        <p id="scriptLines"></p><p id="punch"></p>
@@ -214,7 +214,7 @@ nav{margin:18px 0 15px;gap:8px}
     </div>
    </div>
    <aside class="playlist" aria-label="調査するお題を選ぶ">
-    <div class="row"><b>調査リスト</b><span>全5話</span></div>
+    <div class="row"><b>調査リスト</b><span>全6話</span></div>
     <div id="chapters"></div>
    </aside>
   </div>
@@ -413,26 +413,26 @@ const briefs = [
 // 導入劇の筋書きはすべて教材用。各条件は別の原稿を選び、見せなかった断片を後から補わない。
 const investigations = [
  {
-  id:'stage', name:'シェイクスピア', genre:'英国戯曲部', title:'シェイクスピアの二人、共演させてみる？',
+  id:'stage', name:'シェイクスピア', genre:'英国戯曲部', title:'シェイクスピアの二作品を同時に上演すると、何ができるか。',
   evidence:[
    {name:'『冬物語』',mark:'米',text:'羊飼いの息子が買い物のメモを見て首をひねる。妹は米を何に使う気だ？',source:'第4幕 第3場',url:'https://www.folger.edu/explore/shakespeares-works/the-winters-tale/read/4/3/'},
    {name:'『ヘンリー五世』',mark:'葱',text:'リーキ（西洋ネギ）を食べろと迫られたピストル。においだけでもごめんだと拒む。',source:'第5幕 第1場',url:'https://www.folger.edu/explore/shakespeares-works/henry-v/read/5/1/'}
   ],
   solo:[
-   ['二本立て、まさかの五時間待ち説','冬の屋外で五世の出番を待つ。寒すぎる。','「冬」と「五」を勝手に上演条件にしたのは誰ですか。','題名を一つずつ制約にして、短い即興劇を作る。'],
+   ['『ヘンリー五世』の越冬に関する報告','『冬物語』の上演中、五世を屋外に置いた。翌春、王冠の下から六世が発芽した。','王位の継承を発芽で説明するな。','題名を一つずつ制約にして、短い即興劇を作る。'],
    ['妹、兄を使った福袋調理説','妹「材料は書いた。献立は帰ってきた兄の顔で決める」','兄の困惑だけで妹の計画を決めるな。','同じ買い物メモから、役者ごとに別の献立を即興で演じる。'],
    ['ネギ、主演俳優説','ピストルが一歩下がる。ネギが一歩前へ出る。客席、総立ち。','小道具に脚を生やすな。','人が避ける動きだけで、小道具に意思があるように見せる。']
   ],
-  scene:'羊飼いの息子「この米、どうしたもんかな」\nピストル「まずうちさぁ、ネギ余ってんだけど……」\n暗転。舞台袖から、鍋を振る音。',
+  scene:'インム新説調査隊は、鍋の内側を舞台と定め、二作品を同時に上演した。\nピストル役はネギを持参した。羊飼いの息子役が持参したのは、米と書いてある紙であった。\n原典にいっそう忠実な第二回公演では、紙のほうを細かく刻んだ。',
   claim:'シェイクスピアはなぜ炒飯を作らなかったのか？',
-  punch:'米とネギ、共演NG説。',
-  objection:'待って。原典に鍋を持ち込んだの、調査隊だよね？',
-  correction:'米とネギは別々の戯曲に登場する。二人の共演も炒飯もここで足した。作者本人が炒飯を作らなかったかどうかも、この二場面からはわからない。',
+  punch:'現存する最古の一人前は、全三十二ページに及ぶ。',
+  objection:'その三十二ページ、何人前の台本を刻んだんだよ。',
+  correction:'米の記述と米そのものを入れ替えた。米とネギは別々の戯曲に登場する。鍋も合同公演も調査隊の創作。作者が炒飯を作らなかったかどうかも、この二場面からはわからない。',
   idea:'別の芝居から食材を一つずつ借り、幕間にその二作をつなぐ一皿を出す。',
   test:'料理名を伏せて四群に別々の手がかりを渡す。「炒飯」を自発的に挙げた割合を比べる。先にオチを読んだ人は別に集計する。',
   comments:['ん？','原典あって草','出典兄貴たすかる','文学部こわれる'],
-  reaction:['鍋はどこから来た','米とコメが合流した','これが四大悲劇の五つ目か','油は？'],
-  credit:'問いの着想はOpusOpus『シェイクスピアはなぜ炒飯を作らなかったのか』から。断片は戯曲の要約。会話・新説はこの教材の創作。'
+  reaction:['原典を炒めるな','米はあったか？','初版大盛りで','油は？'],
+  credit:'問いの着想はOpusOpus『シェイクスピアはなぜ炒飯を作らなかったのか』から。断片は戯曲の要約。上演記録と新説はこの教材の創作。'
  },
  {
   id:'vienna',name:'与謝野晶子',genre:'ウィーン支部',title:'1912年、二人の道は交わったか？',
@@ -445,14 +445,14 @@ const investigations = [
    ['満室の宿、観光名所説','宿を断られるたびに、断った宿の看板を一首に詠む。','宿探しの苦労から連作が生まれたという資料は？','泊まれなかった宿だけで旅の道筋を描く。'],
    ['風景画、迷子救済装置説','青年「この絵と同じ景色を見つけたら、そこを右です」','絵を道案内に使ったのは創作です。','曲がり角で見える風景を順に並べて道案内を作る。']
   ],
-  scene:'晶子「一枚、絵をお願いできますか」\n青年「どこの景色を？」\n晶子「今夜泊まれる宿までの地図を」',
+  scene:'調査隊は、両名の最接近時の距離を16ピクセルと推定した。\n追試で調査窓の幅を681ピクセルから680ピクセルに縮めた瞬間、青年は晶子の右方から真下へ移動。間隔は8ピクセルに半減した。\n両名とも枠から出ることはできなかった。',
   claim:'与謝野晶子はなぜヒトラーを倒さなかったのか？',
-  punch:'視聴者だけが歴史を二周目プレイしている説。',
-  objection:'同じ街にいた。会った。未来も知っていた。二段飛ばしはまずいですよ！',
+  punch:'両名をここまで接近させた人物は、当ページの制作者である。',
+  objection:'それ、二人の距離じゃなくてカードの余白だろ。',
   correction:'滞在時期は重なる。すれ違う確率が高かったとも、実際に出会ったとも、この二つの史料からは言えない。青年のその後を知っているのは後世の私たちだ。',
   idea:'同じ街を旅人の日記と住人の絵で交互に描く。二人は最後まで会わず、観客だけが場所の重なりに気づく。',
   test:'人物名を冒頭で明かす版と最後で明かす版を別の人に見せる。描いていない出会いを「見た」と答える割合を比べる。',
-  comments:['世界史履修兄貴','未来人多すぎィ','そこにいたのか','資料は大事'],reaction:['セーブデータ持ち込むな','当時は初見プレイだぞ','歴史に攻略本はない','その会話どこ情報？'],
+  comments:['世界史履修兄貴','未来人多すぎィ','そこにいたのか','資料は大事'],reaction:['単位おかしいだろ','証拠に戻って画面狭くしてみろ','再現できて草','犯人お前かよ'],
   credit:'断片は紀行文と伝記資料の要約。二人の接触や発言を裏付ける記録としては扱えません。'
  },
  {
@@ -463,39 +463,60 @@ const investigations = [
   ],
   solo:[
    ['動物番組、全員遅刻説','カメラは回っている。出演者が一匹も来ない。','番組名だけで出勤簿を作るな。','姿を見せず、周囲の反応だけで動物を描く。'],
-   ['ライオン、隊長の古参リスナー説','隊長「私の咳まで完コピだと……」','似た声が返ってきても、発声者は特定できない。','相手の口癖をまねるたび、二人の距離が縮む芝居にする。'],
+   ['インムライオンにおける咳の方言分布','隊長の異動に伴い、方言の分布も東へ移った。人事発令から半日以内のことである。','似た声が返ってきても、発声者は特定できない。','相手の口癖をまねるたび、二人の距離が縮む芝居にする。'],
    ['谷底、天然の合唱部説','一人で入部したのに、返事はいつも二人分。','人数を反響音で数えるな。','返ってくる声を次の台詞の合図にする。']
   ],
-  scene:'隊長「我々は三日三晩、ライオンの声を追った」\n隊員「隊長。今日は一回、黙ってもらっていいすか」\n――以来、谷は静かだった。',
-  claim:'インムライオンの正体、ついに判明か。',
-  punch:'調査隊がいないと存在できないライオン説。',
-  objection:'お前が吠えてたんかい。で、本物がいない証明は？',
+  scene:'隊長が年休を取った火曜日、谷の個体数はゼロとなった。水曜朝、出勤と同時に一頭まで回復した。\n保護区では絶滅を防ぐため、隊長を三交代制とした。\n引き継ぎのため二名が同時に吠える十五分間に限り、つがいが観察される。',
+  claim:'インムライオンの絶滅と隊長の有給休暇に関する調査',
+  punch:'繁殖期は毎日、早番と遅番の間に訪れる。',
+  objection:'保護したの、隊長の雇用だけじゃないですかね。',
   correction:'声が反響したとしても、谷に動物がいない証拠にはならない。そもそもこの調査日誌は架空です。',
   idea:'自分が出した音を、帰り道で別の生き物の声として聞く回遊型の展示にする。',
   test:'録音の遅れだけを変える。自分の声を別の話者だと思う人の割合が変わるか調べる。',
-  comments:['野生の調査隊','また遭難してる','イヤホン推奨（無音）','ガオー'],reaction:['お前じゃい！','取材班が発生源で草','野生の隊長','調査終了のお知らせ'],
+  comments:['野生の調査隊','また遭難してる','イヤホン推奨（無音）','ガオー'],reaction:['シフト表が生息図','野生の労基','有給取らせてやれ','つがい（業務上）'],
   credit:'「インムライオン調査隊」から着想した架空の探検記。実際の観測データはありません。'
  },
  {
-  id:'fuel',name:'徒歩給油RTA',genre:'ガバガバ計測部',title:'給油所までの最速ルート、見つかる。',
+  id:'crash',name:'黒塗りの高級車',genre:'事故調査委員会',chapter:'第四章',title:'この記録から車種を特定できるか。',
   evidence:[
-   {name:'タイマー',mark:'秒',text:'スタンドに着いた瞬間に計測終了。歩けば一分。車は一方通行を回るので三分かかる。'},
-   {name:'依頼書',mark:'車',text:'自宅の車をスタンドで満タンにすること。依頼主は出発前と帰宅後の燃料計を確認する。'}
+   {name:'第一章の事故車両',mark:'黒',text:'サッカー部員のワゴン車が追突した「黒塗りの高級車」。映像を見たファンは、トヨタ・センチュリーと特定している。',source:'車種の解説',url:'https://isyokuju.com/kuronuri-kurua-7877'},
+   {name:'英国の同名記録',mark:'英',text:'車内で湯を沸かせる英国戦車の名はセンチュリオン。英国の公認競技で24時間以内に100マイルを歩いたアマチュアも、センチュリオンと呼ばれる。',source:'戦車博物館',url:'https://tankmuseum.ca/blog-post/how-to-make-tea-in-a-tank/',extra:{source:'競歩の規定',url:'https://centurions1911.org.uk/home/what-is-a-centurion/'}}
   ],
   solo:[
-   ['最速記録、提出書類で決まる説','申請欄には「速かったです」とだけ書かれていた。','何をいつまで測ったんですかね。','同じ競技に二つのゴールを作り、勝者が変わるか見る。'],
-   ['徒歩、ぶっちぎりの世界記録説','実況「一分で到着！　車はまだ来ていません！」','到着タイムを比べた限りでは正しい。何をしに行った？','到着までの時間と、用事を終えるまでの時間を別々に測る。'],
-   ['満タン確認、燃料計の写真で十分説','依頼主「その写真、いつ撮りました？」','出発前の写真一枚では変化がわからない。','対象を固定して作業の前後を同じ角度で記録する。']
+   ['事故の発生時刻は第一章の何分前か。','再生開始時には、すでに二台が接触していた。巻き戻しても、それ以上前には戻れない。よって事故現場は本編の外にある。','再生できる範囲を時空の限界にするな。','記録の最初の一枚に、すでに起きている変化を書き込む。'],
+   ['黒塗り部分の復元に関する中間報告','情報公開請求により、事故調書の黒塗りが解除された。高級車は白くなった。車種は引き続き非開示である。','その黒塗り、塗装だろ。','同じ言葉が指す作業を入れ替え、処理対象まで変わっていないか確かめる。'],
+   ['別紙　野獣先輩が給油所まで徒歩で向かった理由','完歩まで残り200メートルの地点で、先輩は給油を断られた。以下は係員の聴取記録である。\n「お車は？」「あと200メートルで、なります」\n百マイル地点で先輩はセンチュリオンとなり、車内で湯を沸かした。自宅の車は依然として空である。','称号を取った瞬間に車種が決まるのか……。','到着した人と、燃料が増えた車を別々に記録する。出発前に給油を頼まれた車と照合する。']
   ],
-  scene:'走者「はい、ここでタイマーストップ。徒歩一分です」\n店員「お車は？」\n走者「自己ベストのために置いてきました」',
-  claim:'徒歩給油RTA、世界記録更新。',
-  punch:'車を置いていくと車より速い説。なお給油量は0 L。',
-  objection:'完走したのは走者だけ。車はスタート地点で何してるんですかね……。',
-  correction:'タイマーが測るのは人の到着。依頼の完了条件は車の給油。実際の道路や給油所を使った記録ではない。',
-  idea:'タスクの完了を宣言した時刻と、対象の状態が実際に変わった時刻を、別々に記録する。',
-  test:'模擬タスクで、到着だけを見る判定と燃料計も見る判定に同じ記録を渡す。未完了なのに合格した件数を比べる。',
-  comments:['走者兄貴','ここから計測開始','レギュ確認しろ','軽量化の極み'],reaction:['車「解せぬ」','給油要素どこ？','レギュ違反です','記録なし、ガソリンなし'],
-  credit:'会話から作った架空のタイムアタック。時間や数値は説明用の設定です。'
+  claim:'黒塗りの高級車における砲塔の所在について',
+  scene:'調査隊が英国に送付したのは、追突時の録音「センチュリ音.wav」一件である。\n英国からの回答書には車種欄に CENTURION とある。\n現場写真を精査したが、砲塔、履帯、車載湯沸かし器は確認できなかった。三点とも追突の衝撃で脱落したものと考えられる。',
+  punch:'以上より、マツダ・ボンゴフレンディの衝突試験をやり直す必要がある。',
+  objection:'なんでセンチュリオンなんだよ。',
+  correction:'「音」を車名に含めたのが発端。ファンの同定では、追突されたのはセンチュリー、追突したのはボンゴフレンディ。英国戦車の装備をいくら調べても、あの車に砲塔があった証拠は増えない。',
+  idea:'ファイル名だけを渡して起こる誤読を調べる。車名と録音の種類を別の欄に分ければ、読み手はどこで間違いに気づけるか。',
+  test:'同じ録音に「センチュリ音」と「車名＝センチュリー／内容＝追突音」の二通りのラベルを付け、別々の人に車種を答えてもらう。',
+  comments:['あっ','例の事故','湯沸かし器は実在する','英国班いる？'],reaction:['なんでセンチュリオンなんだよ','音読みやめろ','湯沸かし器を探せ','マツダへの熱い風評被害'],
+  credit:'車種はファンによる同定。録音名・英国班の回答・事故調査は創作です。「B だけ」に切り替えると、徒歩給油に関する別紙を読めます。'
+ },
+ {
+  id:'wok',name:'メカインムチャーハン師匠',genre:'技術部・修理受付',title:'メカインムチャーハン師匠の本体はどこにある？',
+  evidence:[
+   {name:'検品票（架空）',mark:'粒',text:'開店時、鍋底に米が一粒。毎回、入れた数と同じ数の米粒が皿に移る。閉店時、鍋底に米が一粒。朝つけた印は消えていた。'},
+   {name:'修理伝票（架空）',mark:'鍋',text:'制御基板を新品に交換。「いつもの」でネギ抜きが出た。鍋を洗浄。翌朝、十年来の常連に「初めまして」。'}
+  ],
+  solo:[
+   ['修理を申し込んだのはどちらか。','二枚の筆跡が一致した。機械自身が不調を届け出ている。なお、どちらも印刷だった。','プリンターを事情聴取しろ。','申請者と、実際に文面を作った人を別々に記録する。'],
+   ['一粒ずつ交替で休憩を取っている。','皿に乗らなかった一粒は、次の注文が入ると真っ先に出勤した。勤務表上、鍋は常に定員一名である。','その印、炒めたら消えるのでは？','個数が一定でも中身が入れ替わる過程を、色の違う模型で調べる。'],
+   ['常連客の一斉登録解除について','鍋洗いの翌日、全員に初回割引を適用した。以後、客は会計前に申し出て鍋を洗うようになった。','割引制度を勝手に導入するな。','記録が初期化された場合に、同じ利用者を新規と数える頻度を調べる。']
+  ],
+  claim:'メカインムチャーハン師匠の本体に関する訂正',
+  scene:'鍋底の一粒だけを、ダークメカインムチャーハン師匠の一粒と交換した。\n翌朝、ダーク側が黙って私のネギを抜いた。\n高速度撮影で、先代の一粒が後任の一粒に触れてから皿に移る様子を確認した。引き継ぎには平均0.03秒を要した。',
+  punch:'修理の際は、師匠を一粒お送りください。機体の返送は不要です。',
+  objection:'接触した瞬間に申し送りを済ませたと、どうやってわかったんですかね。',
+  correction:'交換試験も撮影も架空。仮に好みが移っても、粒に付いた調味料をセンサーが読んだ可能性が残る。「記憶が米に宿る」とまでは言えない。',
+  idea:'機械を交換しても残る癖を手がかりに、設定を実際に持ち運んでいる部品を突き止める。',
+  test:'二台の調理模型で、粒だけ、鍋だけ、両方、どちらも交換しない場合を比べる。客を見せずに同じ注文を入力し、ネギ抜きの設定がどこへ移るか記録する。',
+  comments:['師匠！？','一粒残らず検品しろ','本日のいつもの','町中華工業規格'],reaction:['ダークの方が覚えてるの泣く','引き継ぎ早すぎィ','本体そっちかよ','毎食先代食ってたのか'],
+  credit:'メカインムチャーハン師匠とダークメカインムチャーハン師匠を題材にした架空の修理記録です。'
  },
  {
   id:'shelf',name:'消えた先輩',genre:'迫真図書委員会',title:'検索すると出てくるのに、なぜいない？',
@@ -506,16 +527,16 @@ const investigations = [
   solo:[
    ['先輩、図書委員長説','委員長「まずうちさぁ、蔵書あんだけど」','名前と肩書をくっつけただけでは？','同じ題材を、別の役職に置き換えて自己紹介してもらう。'],
    ['先輩、全フロアに同時出現説','同時刻に三つの棚で目撃。三人に聞くと、全員が友達から聞いたと言う。','情報源が一人かもしれない。','伝聞をたどり、同じ出典を一件にまとめて地図に載せる。'],
-   ['蔵書検索、未来予知説','司書「明日には戻ってくると思って……」','棚と記録のどちらが違うのか、まだ調べていない。','棚に戻す直前に、本と棚の位置記号を照合する。']
+   ['棚に戻る前の本に対する延滞金の支払い','返却時刻と配架時刻を分けて集計した結果、本を最も長く延滞していたのは図書室であった。','棚と記録のどちらが違うのか、まだ調べていない。','棚に戻す直前に、本と棚の位置記号を照合する。']
   ],
-  scene:'司書「先輩、どの棚に戻しました？」\n後輩「えっ、先輩をですか？」\n司書「そうだよ（便乗）」',
-  claim:'野獣先輩、図書館の本説。',
-  punch:'みんな知っている。検索すれば出てくる。なのに現物が見つからない。Q.E.D.（大嘘）',
-  objection:'それだと行方不明のリモコンも先輩になるぞ。',
-  correction:'似た性質があるだけで、二つの対象が同じだとは言えない。目撃情報も資料番号も教材用の作り話。',
+  scene:'調査隊は、資料番号114514のラベルだけを『冬物語』に移した。翌日、目撃情報はすべて英国文学の棚に移った。\n作業を終えた司書は、剥がしたラベルを一時的に胸に貼った。退勤時、出口の警報が作動した。',
+  claim:'野獣先輩の所在を追跡する標識再捕獲調査',
+  punch:'司書は自分自身を二週間借りて帰宅した。',
+  objection:'追跡できたの、ラベルだけだよな？',
+  correction:'識別用のラベルを貼り替えれば、記録上は別の本でも同じ資料に見える。先輩の正体も居場所もわからない。目撃情報も貸出も作り話です。',
   idea:'本と棚に同じ位置記号を付けて、実際に戻した棚も記録する。これが元の図書室の例題です。',
   test:'「内蔵例文で試す」のシード4219で、記録だけ、位置記号だけ、両方、どちらもなしの棚違い率を比較する計画を確認する。',
-  comments:['まずうちさぁ','図書委員兄貴','新説シリーズ','こ↑こ↓'],reaction:['証明終了（大嘘）','リモコン先輩説','図書室に帰ってきた','伏線回収やりますねぇ！'],
+  comments:['まずうちさぁ','図書委員兄貴','新説シリーズ','こ↑こ↓'],reaction:['先輩の返却期限','延長は一回まで','冬物語ここで回収かよ','図書室に帰ってきた'],
   credit:'架空の図書室を舞台にした新説シリーズ風の作例です。'
  }
 ];
@@ -669,9 +690,11 @@ for(const i of [0,1]) $('swap'+i).onclick=()=>{rotate(run,i);arm=3;render();};
 for(const b of $('arms').querySelectorAll('button')) b.onclick=()=>{arm=+b.dataset.arm;render();};
 $('save').onclick=()=>download('mixer-'+run.seed,{mode:'rules',run,view:describe(run,arm),conditions:[0,1,2,3].map(i=>describe(run,i).sentence),status:'教材用の内蔵例文を抽選。AI推論なし。効果は未検証。誤文は意図的に加えた例。'});
 const notes=new Map();
-let episodeIndex=0,mask=3,phase=0;
+const query=new URLSearchParams(location.search);
+const startAt=investigations.findIndex(e=>e.id===query.get('case'));
+let episodeIndex=Math.max(0,startAt),mask=startAt>=0 && /^[0-3]$/.test(query.get('arm'))?Number(query.get('arm')):3,phase=0;
 let commentsOn=true;
-const chapterIcons=['劇','旅','獅','走','本'];
+const chapterIcons=['劇','旅','獅','車','鍋','本'];
 const twoDigits=n=>String(n).padStart(2,'0');
 const noteKey=()=>investigations[episodeIndex].id+'-'+mask;
 function scrollToCase(){
@@ -720,21 +743,26 @@ function paintCase(){
  for(const button of $('caseArms').querySelectorAll('button')){
   button.setAttribute('aria-pressed',String(+button.dataset.mask===mask));
  }
- say('episode','第'+twoDigits(episodeIndex+1)+'話　'+['証拠を確認','投稿者の新説（創作）','迫真査読部（寸劇）'][phase]);
+ const chapter=episode.chapter||'第'+twoDigits(episodeIndex+1)+'話';
+ say('episode',chapter+'　'+['証拠を確認','調査報告（創作）','迫真査読部（寸劇）'][phase]);
  say('question',review?.objection||report?.claim||view.title);
  $('clues').hidden=phase!==0;
  $('report').hidden=phase!==1;
  $('review').hidden=phase!==2;
  view.evidence.forEach((item,i)=>{
-  const link=$('source'+i);
-  link.closest('.slip').classList.toggle('missing',!item.text);
+  const sources=$('source'+i);
+  sources.closest('.slip').classList.toggle('missing',!item.text);
   say('name'+i,item.name);
   say('clue'+i,item.text||'この条件では説明を伏せます。');
   say('mark'+i,item.mark||'');
-  link.hidden=!item.url;
-  link.textContent=item.source?item.source+' ↗':'';
-  if(item.url) link.href=item.url;
-  else link.removeAttribute('href');
+  sources.replaceChildren();
+  for(const ref of [item,item.extra]){
+   if(!ref?.url)continue;
+   const link=document.createElement('a');
+   link.href=ref.url;link.target='_blank';link.rel='noopener noreferrer';
+   link.textContent=ref.source+' ↗';
+   sources.append(link);
+  }
  });
  say('scriptLines',report?.scene||'');
  say('punch',report?.punch||'');
@@ -760,7 +788,7 @@ investigations.forEach((entry,i)=>{
  const icon=document.createElement('i'),content=document.createElement('span');
  icon.textContent=chapterIcons[i];icon.setAttribute('aria-hidden','true');
  const name=document.createElement('b'),meta=document.createElement('small');
- name.textContent=entry.name;meta.textContent=twoDigits(i+1)+'　'+entry.genre;
+ name.textContent=entry.name;meta.textContent=(entry.chapter||twoDigits(i+1))+'　'+entry.genre;
  content.append(name,meta);button.append(icon,content);
  button.onclick=()=>chooseEpisode(i);
  $('chapters').append(button);
