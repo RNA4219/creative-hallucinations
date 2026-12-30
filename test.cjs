@@ -133,6 +133,12 @@ test('第四章の車名と創作の録音名を区別し、英国側だけの�
 test('師匠の検品・修理資料には架空と明記し、両方を読んだときだけ交換試験を出す',()=>{
   for(const f of caseView('wok',3,0).evidence) assert.match(f.name,/架空/);
   for(const arm of [0,1,2])assert.doesNotMatch(JSON.stringify(caseView('wok',arm,2)),/ダークメカ/);
-  assert.match(caseView('wok',3,1).report.scene,/ダークメカインムチャーハン師匠/);
+  assert.match(caseView('wok',3,1).report.scene,/ダークメカチャーハン師匠/);
   assert.match(caseView('wok',3,2).review.correction,/架空/);
+});
+test('給油所の別紙と図書室の目撃情報で同じ人物表記を使う',()=>{
+  const label='Mr.beast';
+  assert.ok(caseView('crash',2,1).report.claim.includes(label));
+  assert.ok(caseView('shelf',1,0).evidence[0].text.includes(label));
+  assert.ok(caseView('shelf',3,1).report.claim.includes(label));
 });
