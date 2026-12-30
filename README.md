@@ -71,7 +71,7 @@ RNA4219　2026年12月30日　査読前の公開版 1.0
 
 GitHub Pages が配信する [index.html](index.html) に、画面、例文、処理用の JavaScript が入っています。
 初めに開く「新説調査隊」は、二つの断片に読み手が何を補ったかを考える全6話の創作です。シェイクスピアの二つの戯曲から始まり、最後は図書室の比較実験につながります。
-[第四章「黒塗りの高級車」](https://rna4219.github.io/creative-hallucinations/?case=crash#show) では、車名と録音名の取り違えからどんな推論が続くかを追います。[第5話「メカチャーハン師匠」](https://rna4219.github.io/creative-hallucinations/?case=wok#show) では、記憶のありかを探る架空の部品交換試験を扱います。
+[第3話「消えたライオン」](https://rna4219.github.io/creative-hallucinations/?case=lion#show) では、ある言葉を文字どおりに受け取った調査隊が、ロンドンで一枚の集合写真を入手します。[第四章「黒塗りの高級車」](https://rna4219.github.io/creative-hallucinations/?case=crash#show) では、車名と録音名の取り違えからどんな推論が続くかを追います。[第5話「メカチャーハン師匠」](https://rna4219.github.io/creative-hallucinations/?case=wok#show) では、記憶のありかを探る架空の部品交換試験を扱います。
 「名前だけ」「A だけ」「B だけ」「A ＋ B」を切り替えると、それぞれに用意した新説と、その前提を検討する寸劇が読めます。史料を要約した断片には原典や参考資料へのリンクを付けました。寸劇と画面上のコメントは論文の実験データに含まれません。メモはお題と条件ごとにページを開いている間だけ端末内に保持し、表示中の調査記録と一緒にJSONで保存できます。
 
 次の図は、内蔵例文と外部AIを使う二つの機能の流れです。点線は、利用者が指示文と返答を手動でコピーする手順です。

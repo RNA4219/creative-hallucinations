@@ -119,6 +119,13 @@ nav{margin:18px 0 15px;gap:8px}
 .slip.missing{background:#24253a;border:1px dashed #999ab9;color:white}.slip.missing b,.slip.missing p{color:var(--pale)}
 #scriptLines{white-space:pre-line;font-size:clamp(15px,1.6vw,18px);line-height:1.9}
 #punch{font-size:clamp(20px,2.3vw,28px);font-weight:900;color:var(--neon);line-height:1.55;margin-top:12px}
+#envelope{border:1px dashed #aba3c9;border-radius:7px;padding:0 14px;margin-top:15px}
+#envelope summary{padding:10px 0;color:#a0e4d0}
+#envelope summary:focus-visible{outline-color:var(--neon)}
+#photoFront{margin:0 0 10px}
+.verso{background:#fff4dd;color:#292435;padding:12px 16px;margin:0 0 14px;border-radius:3px}
+.verso b{font-size:12px;color:#973d26;letter-spacing:.09em}
+#photoBack{margin:4px 0 0;white-space:pre-line;font:600 16px/1.85 "Yu Mincho",serif}
 #review p{line-height:1.75}.salvage{background:#e5f6ee;color:#142c2f;padding:12px 16px;margin:12px 0;border-radius:7px}
 .salvage b{font-size:13px;color:#00675a}.salvage p{font-weight:650}
 #credit{display:block;color:var(--pale);font-size:12px;margin-top:8px}
@@ -201,6 +208,11 @@ nav{margin:18px 0 15px;gap:8px}
       </div>
       <div id="report" hidden>
        <p id="scriptLines"></p><p id="punch"></p>
+       <details id="envelope" hidden>
+        <summary id="envelopeLabel"></summary>
+        <p id="photoFront"></p>
+        <div class="verso"><b>写真裏面の書き込み</b><p id="photoBack"></p></div>
+       </details>
       </div>
       <div id="review" hidden>
        <p id="correction"></p><div class="salvage"><b>それでも残った着想</b><p id="survivor"></p></div><p id="checkPlan"></p><small id="credit"></small>
@@ -456,25 +468,30 @@ const investigations = [
   credit:'断片は紀行文と伝記資料の要約。二人の接触や発言を裏付ける記録としては扱えません。'
  },
  {
-  id:'lion',name:'消えたライオン',genre:'野生の調査隊',title:'誰も見ていないのに、なぜ吠える？',
+  id:'lion',name:'消えたライオン',genre:'ロンドン調査隊',title:'隊長はなぜ、サバンナを引き払ってロンドンへ飛んだのか。',
   evidence:[
-   {name:'調査隊の録音',mark:'獅',text:'隊長が「ガオー」と呼ぶ。谷の向こうで「ガオー」と鳴く。隊長がむせると、相手もむせた。'},
-   {name:'谷の地形',mark:'谷',text:'向かいの岩壁で音が跳ね返る。小さな物音まで、少し遅れてこちらに戻ってくる。'}
+   {name:'ライオンの異名',mark:'王',text:'隊長「ライオンは百獣の王と言われてるな？」\nそう言って、手帳に正の字を二十個書いた。',source:'漢字ペディア',url:'https://www.kanjipedia.jp/kotoba/0005921200'},
+   {name:'ロンドンが舞台の映画',mark:'犬',text:'『101匹わんちゃん』。ダルメシアンの親子をはじめ、総勢101匹の犬が登場する。',source:'ディズニー公式',url:'https://www.disney.co.jp/fc/dalmatians'}
   ],
   solo:[
-   ['動物番組、全員遅刻説','カメラは回っている。出演者が一匹も来ない。','番組名だけで出勤簿を作るな。','姿を見せず、周囲の反応だけで動物を描く。'],
-   ['ライオンにおける咳の方言分布','隊長の異動に伴い、方言の分布も東へ移った。人事発令から半日以内のことである。','似た声が返ってきても、発声者は特定できない。','相手の口癖をまねるたび、二人の距離が縮む芝居にする。'],
-   ['谷底、天然の合唱部説','一人で入部したのに、返事はいつも二人分。','人数を反響音で数えるな。','返ってくる声を次の台詞の合図にする。']
+   ['ロンドンでの現地調査に要した旅費について','「隊長、映画なら大学でも観られます」\n「君はスクリーンの裏を調べたことがあるのか」\n現地の映画館にも、裏はあった。','で、何を見に行ったんですか。','映像の外に何があるか、セットの裏側だけを手がかりに物語を作る。'],
+   ['百獣の王への謁見を申し込んだ。','「隊長、王はどこにいるんです」\n「それがわかれば苦労はせん」\n「では、いつ伺えば」\n「第二、第四木曜の午前中だ。祝日の場合は前日に繰り上がる」','所在地より先に窓口の営業時間が判明するのか。','証言を場所と時間に分け、片方だけ妙に詳しい理由を探る。'],
+   ['ダルメシアンの捜索願、一件を残して取り下げ','101匹全員が帰宅した。なお飼い主は一つ足りないと言う。\n「犬はそろっていますよ」\n「ええ。左耳の、このあたりにいたんです」\n翌朝、調査員の白衣に見覚えのない黒い斑点があった。','斑点を放し飼いにするな。','全体の数が合っていても、部分の配置が変わっていないか古い写真と照合する。']
   ],
-  scene:'隊長が年休を取った火曜日、谷の個体数はゼロとなった。水曜朝、出勤と同時に一頭まで回復した。\n保護区では絶滅を防ぐため、隊長を三交代制とした。\n引き継ぎのため二名が同時に吠える十五分間に限り、つがいが観察される。',
-  claim:'ライオンの絶滅と隊長の有給休暇に関する調査',
-  punch:'繁殖期は毎日、早番と遅番の間に訪れる。',
-  objection:'保護したの、隊長の雇用だけじゃないですかね。',
-  correction:'声が反響したとしても、谷に動物がいない証拠にはならない。そもそもこの調査日誌は架空です。',
-  idea:'自分が出した音を、帰り道で別の生き物の声として聞く回遊型の展示にする。',
-  test:'録音の遅れだけを変える。自分の声を別の話者だと思う人の割合が変わるか調べる。',
-  comments:['野生の調査隊','また遭難してる','イヤホン推奨（無音）','ガオー'],reaction:['シフト表が生息図','野生の労基','有給取らせてやれ','つがい（業務上）'],
-  credit:'調査日誌、勤務記録、個体数はいずれもこの探検記のための創作です。'
+  claim:'『101匹わんちゃん』の百一匹目を、誰が犬と鑑定した？',
+  scene:'「題名にそう書いてあります」\n「うむ。私の論文も、その一行で落ちた」\n\n普通のライオンが治めるのは百匹まで。そこからあぶれた一匹こそ、例のライオンだと隊長は言う。\n渡された集合写真には、どう数えてもダルメシアンが百匹。\n「隊長、この写真を撮ったのが、あいつですか？」',
+  punch:'「一枚では断定できん。あいつは必ず二枚撮る。誰かが目をつぶるからな」',
+  envelope:{
+   label:'封筒の底を調べる',
+   front:'二枚目には、一枚目の犬を数えている我々が写っていた。',
+   back:'ヒト　二頭。大きい方は元学者。\n両個体とも帰巣本能は認められない。\n備考　大きい方がまた目をつぶった。'
+  },
+  objection:'あの、百獣って定員制なんですか？',
+  correction:'「百獣」はすべての獣を指す。百匹で王の管轄が終わると決めたのは隊長だ。映画の101匹はみんな犬。写真に百匹しか写っていなくても、残りの一匹が撮影者だとは限らない。',
+  idea:'集合写真から参加者を数えると、カメラを持った人を見落としやすい。撮影者を交代してもう一枚撮り、写った人を照合する。',
+  test:'人数のわかる集まりで、同じ人が二枚撮る場合と、別の人が一枚ずつ撮る場合を比べる。写真だけを渡された人が何人見落とすかを調べる。',
+  comments:['ロンドン行き確定','正の字を数えるな','動物学部映画研究会','旅費どこから出た'],reaction:['査読一行で草','撮影の癖だけ詳しい','もう一枚探せ','隊長まばたきするな'],
+  credit:'着想は楽曲（ニコニコ動画 sm47193345）と映画『101匹わんちゃん』から。辞書は「百獣」の語義の出典です。隊長の手帳、写真、査読記録は創作です。'
  },
  {
   id:'crash',name:'黒塗りの高級車',genre:'事故調査委員会',chapter:'第四章',title:'この記録から車種を特定できるか。',
@@ -542,7 +559,7 @@ const investigations = [
 ];
 const caseArms=['名前だけ','A だけ','B だけ','A ＋ B'];
 // 新説と査読を別の段階にし、片側の条件では伏せた手がかりを解説にも出さない。
-function caseView(id,arm,phase){
+function caseView(id,arm,phase,openEnvelope=false){
  const episode=investigations.find(x=>x.id===id);
  if(!episode || !Number.isInteger(arm) || arm<0 || arm>3 || ![0,1,2].includes(phase)) throw new RangeError('調査条件が不正です');
  const both=arm===3;
@@ -551,6 +568,7 @@ function caseView(id,arm,phase){
  if(phase>0){
   const [claim,scene]=both?[episode.claim,episode.scene]:episode.solo[arm];
   view.report={claim,scene,punch:both?episode.punch:''};
+  if(both && phase===1 && episode.envelope && openEnvelope) view.report.envelope={...episode.envelope};
  }
  if(phase===2){
   const [objection,idea]=both?[episode.objection,episode.idea]:episode.solo[arm].slice(2);
@@ -735,7 +753,7 @@ $('grass').onclick=()=>{
  lane.prepend(line);
 };
 function paintCase(){
- const episode=investigations[episodeIndex],view=caseView(episode.id,mask,phase);
+ const episode=investigations[episodeIndex],view=caseView(episode.id,mask,phase,true);
  const {report,review}=view;
  for(const [i,button] of Array.from($('chapters').children).entries()){
   button.setAttribute('aria-pressed',String(i===episodeIndex));
@@ -766,6 +784,12 @@ function paintCase(){
  });
  say('scriptLines',report?.scene||'');
  say('punch',report?.punch||'');
+ const envelope=report?.envelope;
+ $('envelope').hidden=!envelope;
+ if(!envelope)$('envelope').open=false;
+ say('envelopeLabel',envelope?.label||'');
+ say('photoFront',envelope?.front||'');
+ say('photoBack',envelope?.back||'');
  say('correction',review?.correction||'');
  say('survivor',review?.idea||'');
  say('checkPlan',review?.test||'');
@@ -808,7 +832,7 @@ $('backCase').onclick=()=>{
 function saveCase(){
  const entry=investigations[episodeIndex];
  download('case-'+entry.id+'-'+mask+'-'+phase,{
-  mode:'investigation',name:entry.name,view:caseView(entry.id,mask,phase),
+  mode:'investigation',name:entry.name,view:caseView(entry.id,mask,phase,$('envelope').open),
   note:notes.get(noteKey())||'',status:'導入用の創作。画面の査読は寸劇で、実験データではありません。'
  });
 }

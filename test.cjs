@@ -103,7 +103,7 @@ test('炒飯は新説で初めて登場し、紀行と伝記の重なりを出�
   assert.doesNotMatch(JSON.stringify(caseView('stage',3,0)),/炒飯|チャーハン/);
   assert.match(caseView('stage',3,1).report.claim,/炒飯/);
   assert.match(caseView('vienna',3,2).review.correction,/言えない/);
-  for(const id of ['stage','vienna','crash']){
+  for(const id of ['stage','vienna','lion','crash']){
     for(const fragment of caseView(id,3,0).evidence){
       assert.match(fragment.url,/^https:\/\//);
       assert.ok(fragment.source);
@@ -141,4 +141,24 @@ test('給油所の別紙と図書室の目撃情報で同じ人物表記を使�
   assert.ok(caseView('crash',2,1).report.claim.includes(label));
   assert.ok(caseView('shelf',1,0).evidence[0].text.includes(label));
   assert.ok(caseView('shelf',3,1).report.claim.includes(label));
+});
+test('第3話は百獣の王と101匹の犬を結び、選択した資料だけで分岐する',()=>{
+  assert.doesNotMatch(JSON.stringify(caseView('lion',1,2)),/ダルメシアン|わんちゃん|ディズニー/);
+  assert.doesNotMatch(JSON.stringify(caseView('lion',2,2)),/百獣|漢字ペディア/);
+  const v=caseView('lion',3,2);
+  assert.match(v.evidence[0].text,/百獣の王/);
+  assert.match(v.evidence[1].text,/101匹わんちゃん/);
+  assert.match(v.report.claim,/百一匹目/);
+  assert.match(v.review.correction,/すべての獣/);
+});
+test('第3話の封筒の中身は両方の資料を使った調査報告で開いたときだけ記録する',()=>{
+  for(const e of investigations) for(const arm of [0,1,2,3]) for(const step of [0,1,2]){
+    const v=caseView(e.id,arm,step);
+    assert.equal(v.report?.envelope,undefined);
+    const opened=caseView(e.id,arm,step,true);
+    if(e.id==='lion' && arm===3 && step===1){
+      assert.match(opened.report.envelope.front,/二枚目/);
+      assert.match(opened.report.envelope.back,/帰巣本能/);
+    }else assert.deepEqual(opened,v);
+  }
 });
