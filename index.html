@@ -144,7 +144,7 @@ nav{margin:18px 0 15px;gap:8px}
 .fieldnotes{font-size:14px}.theatre+.fieldnotes{margin-top:16px;border-top:0}
 @media(max-width:900px){
  .studio{grid-template-columns:minmax(0,1fr)}.playlist{border-left:0;border-top:1px solid #494763}
- #chapters{grid-template-columns:repeat(3,minmax(0,1fr))}#chapters i,.playlist>.row{display:none}#chapters button{padding:9px 4px;justify-content:center;text-align:center}#chapters button[aria-pressed=true]{box-shadow:inset 0 3px var(--neon)}
+ #chapters{display:flex;flex-wrap:wrap}#chapters i,.playlist>.row{display:none}#chapters button{flex:1 1 24%;padding:9px 4px;justify-content:center;text-align:center}#chapters button[aria-pressed=true]{box-shadow:inset 0 3px var(--neon)}
  #chapters b{font-size:13px}#chapters small{font-size:10px}
 }
 @media(max-width:680px){
@@ -226,7 +226,7 @@ nav{margin:18px 0 15px;gap:8px}
     </div>
    </div>
    <aside class="playlist" aria-label="調査するお題を選ぶ">
-    <div class="row"><b>調査リスト</b><span>全6話</span></div>
+    <div class="row"><b>調査リスト</b><span id="chapterCount"></span></div>
     <div id="chapters"></div>
    </aside>
   </div>
@@ -515,6 +515,32 @@ const investigations = [
   credit:'車種はファンによる同定。録音名・英国班の回答・事故調査は創作です。「B だけ」に切り替えると、徒歩給油に関する別紙を読めます。'
  },
  {
+  id:'sphinx',name:'スフィンクスの問い',genre:'足跡調査班',title:'例のライオンは、何本足で歩くのか。',
+  evidence:[
+   {name:'調査隊の野帳（架空）',mark:'跡',text:'第3話の二枚目の写真を撮った場所で、丸い足跡を十五個発見。奇数だ。地面を写した写真に、一つずつ番号を振った。'},
+   {name:'スフィンクスの問い',mark:'謎',text:'朝は四本足、昼は二本足、夕方は三本足。こうして歩く生き物は何か。旅人にそう尋ねた怪物の胴体は、ライオンだった。',source:'大谷大学',url:'https://www.otani.ac.jp/yomu_page/ima_toki/nab3mq0000000mp1.html'}
+  ],
+  solo:[
+   ['スフィンクスへの聞き取り調査','「隊長、質問票が戻ってきました」\n「何と書いてある」\n「全部、疑問文です」\n回答率は百パーセントであった。','返信と回答を一緒に集計するな。','返信の有無と、聞きたかったことが判明したかを別々に記録する。'],
+   ['第十五号の足跡について','十五は奇数である。そこで隊長が隣に一歩踏み込むと、足跡は十六個になった。\n「この獣は人に慣れると足が増える」','その一歩、調査隊のだろ。','調査員が立ち入る前と後で地面を撮影し、調査中に増えた跡を区別する。'],
+   ['スフィンクスは正解を知っていたのか。','「人間です」と旅人が答えると、スフィンクスは熱心に書き留めた。\n「では、その人間というのはどこにいますか」\n旅人は初めて、自分が何の調査に協力しているのか気になった。','出題者も調べに来てたのか……。','同じ問答を、試験を受ける側と聞き取りに協力する側の二通りで演じる。']
+  ],
+  claim:'「奇数だな。四本、二本、三本のうち、どれだ？」',
+  scene:'「夕方の三本足です、隊長。答えは人間。年を取って杖をついた姿です」\n「よろしい。では、杖の跡を消してくれ。老人の歩き方が知りたい」\n\n写真を拡大した。先端のゴムの溝まで、よく写っている。十五個とも同じ溝だった。',
+  punch:'杖の跡を消したところ、老人も消えた。',
+  envelope:{
+   label:'第3話の二枚目を拡大する',
+   front:'隊長の眼鏡に、カメラを載せた三脚が映っていた。地面の跡は、三つずつ五か所。最後の一組が三脚の位置とぴたりと合う。裏面にも、肉眼では読めなかった追伸がある。',
+   back:'第一問の答えは、人間。正解です。\nでは第二問。\nここまで三脚を運んだ人間の足跡は、どこにありますか。\n　　　スフィンクス'
+  },
+  objection:'隊長、一歩だけ前へ。……はい、奇数です。',
+  correction:'なぞなぞの朝・昼・夕は、人の一生を一日にたとえたもの。赤ん坊は四つん這いで進み、大人は二本の足で歩き、老人は杖を加えて三本になる。隊長は足跡の個数を、体を支える足の本数と取り違えた。',
+  idea:'数だけで決めず、跡の形と間隔を調べる。同じ三角形が繰り返し現れたら、三脚のように支点の位置が固定された道具を疑える。',
+  test:'靴で十五歩進んだ跡と、三脚を五か所に置いた跡を用意する。総数だけを伝えた人と、配置図も見せた人で、どちらの跡かを正しく判別できる割合を比べる。',
+  comments:['今度は足跡か','野帳を返して','出題者の胴体に注目','また写真が出てきた'],reaction:['杖が単独行動してる','老人どこいった','足跡と足は別だろ','眼鏡を拡大してどうぞ'],
+  credit:'第一問はギリシャ神話のなぞなぞをもとにしています。足跡の記録、写真、第二問は調査隊の物語のための創作です。'
+ },
+ {
   id:'wok',name:'メカチャーハン師匠',genre:'技術部・修理受付',title:'メカチャーハン師匠の本体はどこにある？',
   evidence:[
    {name:'検品票（架空）',mark:'粒',text:'開店時、鍋底に米が一粒。毎回、入れた数と同じ数の米粒が皿に移る。閉店時、鍋底に米が一粒。朝つけた印は消えていた。'},
@@ -712,7 +738,7 @@ const query=new URLSearchParams(location.search);
 const startAt=investigations.findIndex(e=>e.id===query.get('case'));
 let episodeIndex=Math.max(0,startAt),mask=startAt>=0 && /^[0-3]$/.test(query.get('arm'))?Number(query.get('arm')):3,phase=0;
 let commentsOn=true;
-const chapterIcons=['劇','旅','獅','車','鍋','本'];
+const chapterIcons=['劇','旅','獅','車','謎','鍋','本'];
 const twoDigits=n=>String(n).padStart(2,'0');
 const noteKey=()=>investigations[episodeIndex].id+'-'+mask;
 function scrollToCase(){
@@ -807,6 +833,7 @@ function paintCase(){
 function chooseEpisode(i){
  episodeIndex=i;mask=3;phase=0;paintCase();scrollToCase();
 }
+say('chapterCount','全'+investigations.length+'話');
 investigations.forEach((entry,i)=>{
  const button=document.createElement('button');
  const icon=document.createElement('i'),content=document.createElement('span');

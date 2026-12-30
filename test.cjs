@@ -77,8 +77,8 @@ test('一段目には分野を指定せず、二段目には採用した断片�
 const { investigations, caseView } =
   vm.runInNewContext(engine+'\n;({investigations,caseView})');
 
-test('導入全6話の4条件を3段階で表示し、未選択の資料や先の展開を含めない', () => {
-  assert.deepEqual(Array.from(investigations,e=>e.id),['stage','vienna','lion','crash','wok','shelf']);
+test('導入全7話の4条件を3段階で表示し、未選択の資料や先の展開を含めない', () => {
+  assert.deepEqual(Array.from(investigations,e=>e.id),['stage','vienna','lion','crash','sphinx','wok','shelf']);
   for(const e of investigations) for(let mask=0;mask<4;mask++) for(let phase=0;phase<3;phase++){
     const v=caseView(e.id,mask,phase);
     assert.equal(v.evidence.length,2);
@@ -151,7 +151,7 @@ test('第3話は百獣の王と101匹の犬を結び、選択した資料だけ�
   assert.match(v.report.claim,/百一匹目/);
   assert.match(v.review.correction,/すべての獣/);
 });
-test('第3話の封筒の中身は両方の資料を使った調査報告で開いたときだけ記録する',()=>{
+test('第3話と第5話の封筒の中身は両方の資料を使った調査報告で開いたときだけ記録する',()=>{
   for(const e of investigations) for(const arm of [0,1,2,3]) for(const step of [0,1,2]){
     const v=caseView(e.id,arm,step);
     assert.equal(v.report?.envelope,undefined);
@@ -159,6 +159,24 @@ test('第3話の封筒の中身は両方の資料を使った調査報告で開�
     if(e.id==='lion' && arm===3 && step===1){
       assert.match(opened.report.envelope.front,/二枚目/);
       assert.match(opened.report.envelope.back,/帰巣本能/);
+    }else if(e.id==='sphinx' && arm===3 && step===1){
+      assert.match(opened.report.envelope.front,/三脚/);
+      assert.match(opened.report.envelope.back,/第二問/);
     }else assert.deepEqual(opened,v);
   }
+});
+test('第5話は足跡の数と足の本数を区別し、第一問と調査隊の創作を分ける',()=>{
+  const id=investigations[4].id;
+  assert.equal(id,'sphinx');
+  const clues=caseView(id,3,0);
+  assert.match(clues.evidence[0].text,/十五個.*奇数/);
+  assert.match(clues.evidence[1].text,/朝は四本足、昼は二本足、夕方は三本足/);
+  assert.match(clues.evidence[1].url,/^https:\/\/www\.otani\.ac\.jp\//);
+  assert.doesNotMatch(JSON.stringify(clues),/人間|杖|三脚/);
+  assert.doesNotMatch(JSON.stringify(caseView(id,1,2)),/四本足|三本足|オイディプス|大谷大学/);
+  assert.doesNotMatch(JSON.stringify(caseView(id,2,2)),/十五個|二枚目|三脚/);
+  const v=caseView(id,3,2);
+  assert.match(v.report.scene,/夕方の三本足.*人間.*杖/);
+  assert.match(v.review.correction,/足跡の個数.*足の本数/);
+  assert.match(v.review.credit,/第二問.*創作/);
 });
