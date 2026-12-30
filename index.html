@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="author" content="RNA4219">
-<title>発想ミキサー｜例文を使った解説教材・AI推論なし</title>
-<meta name="description" content="用意した例文で仮説の比べ方を学ぶ教材です。拡散言語モデルやその他のAIは実行しません。">
+<title>発想ミキサー｜Creative Hallucinations</title>
+<meta name="description" content="二つの工夫を組み合わせた案と、一つずつ使った案を比べられます。内蔵例文で試すか、外部AIに渡す指示文を作成できます。">
 <style>
 :root{--ink:#122f34;--sea:#006b60;--hot:#ab4623;--rule:#c6d1c9;--page:#f6f5ed;--mint:#dcefe5;--peach:#fae5d5;--paper:#fffefa;--muted:#4e655f}
 *{box-sizing:border-box}
@@ -32,8 +32,6 @@ button:disabled{cursor:default;opacity:.45}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #db783c;outline-offset:3px}
 nav{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
 nav button[aria-pressed=true]{border-color:var(--sea);background:var(--sea);color:white}
-#scope{max-width:70ch;margin-top:6px}
-#scope strong{display:block;color:var(--hot);margin:0 0 6px}
 .controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:14px 0}
 label{font-size:13px;font-weight:bold}label.grow{flex:1 1 260px}
 label input,label select{display:block;margin-top:4px;width:100%;font-size:15px;font-weight:500;height:46px}
@@ -45,7 +43,6 @@ article.a{--tone:var(--sea);--shade:var(--mint)}article.b{--tone:var(--hot);--sh
 .tag{background:var(--shade);color:var(--tone);padding:5px 10px;border-radius:5px}
 article h3{font-size:22px;margin:13px 0 6px}article .relation{color:var(--tone);font-weight:bold}
 article button,.compact{font-size:13px;padding:6px 12px}
-.action{display:block;margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule)}
 .result{margin:18px 0;background:var(--ink);color:#f4f8ef;border-radius:14px;padding:24px 28px}
 .result h2{margin:14px 0 16px;font-size:clamp(19px,2.2vw,25px);line-height:1.65;font-weight:600}
 .result .eyebrow{color:#9ee1c9}.result small{color:#c4dad3}.result button{background:transparent;color:white;border-color:#8ca8a0;font-size:13px;padding:6px 12px}
@@ -54,14 +51,13 @@ article button,.compact{font-size:13px;padding:6px 12px}
 details{border-top:1px solid var(--rule);padding:15px 0}
 summary{font-weight:bold}details p,details .controls,.panel p,.panel h3{margin:9px 0}
 .callout{margin-top:12px;padding:14px 18px;background:var(--peach);border-radius:9px}
-.save{margin:16px 0 26px}footer{border-top:1px solid var(--ink);margin-top:40px}
+.save{justify-content:end;margin:16px 0 26px}footer{border-top:1px solid var(--ink);margin-top:40px}
 .license{width:100%;padding-bottom:0}
 pre{white-space:pre-wrap;font-size:12px;line-height:1.5}
 textarea{width:100%;resize:vertical;display:block;font:14px/1.6 monospace;margin:6px 0 10px}
 textarea[readonly]{background:#f1f5ef}
 .panel{margin:15px 0}.num{font:700 13px monospace;color:var(--sea);margin-right:7px}
 .status{font-size:14px;color:var(--hot);font-weight:bold}.status:empty{display:none}
-li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 17px;border-radius:9px}
 [hidden]{display:none!important}
 @media(max-width:680px){
  .grid{grid-template-columns:1fr;gap:12px} .hero svg{display:none}
@@ -74,11 +70,11 @@ li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 1
 </style>
 </head>
 <body>
-<header><div class="brand"><span class="mark"></span>CREATIVE HALLUCINATIONS / LITE</div><a href="#terms">RNA4219 · MITNC</a></header>
+<header><div class="brand"><span class="mark"></span>CREATIVE HALLUCINATIONS</div><a href="#terms">RNA4219 · MITNC</a></header>
 <main>
 <div class="hero">
- <div><div class="eyebrow">論文の解説教材　/　AI推論なし</div><h1>発想ミキサー</h1>
- <p id="scope"><strong>このページでは拡散言語モデル（Diffusion）も、ほかのAIも動きません。</strong>用意した例文を組み合わせて、仮説の比べ方を学べます。論文の実験で得た生成結果は表示しません。外部のAIを使う場合は、指示文と返答を手動でコピーします。</p></div>
+ <div><h1>発想ミキサー</h1>
+ <p>二つの工夫を組み合わせると、何が変わる？</p></div>
  <svg viewBox="0 0 260 142" aria-hidden="true" fill="none">
  <g stroke="#b6c7bd" stroke-dasharray="2 5"><path d="M0 71h260M130 0v142M19 20l222 102M19 122L241 20"/></g>
  <g stroke-width="1.8"><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(-21 130 71)" stroke="#006b60"/><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(21 130 71)" stroke="#c15a2a"/></g>
@@ -89,22 +85,21 @@ li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 1
 <noscript>このツールを動かすにはブラウザのJavaScriptを有効にしてください。</noscript>
 <nav aria-label="教材の使い方"><button id="toyTab" aria-pressed="false" aria-controls="toy">内蔵例文を選ぶ</button><button id="aiTab" aria-pressed="false" aria-controls="ai">外部AI用の指示文を作る</button></nav>
 <section id="toy" hidden>
- <p class="hint">教材用の6つのお題と8種類の仕組みから抽選します。シード値は例文の抽選順を決める番号です。</p>
  <form id="settings" class="controls">
   <label class="grow">お題<select id="topic"><option value="auto">自動で選ぶ</option></select></label>
-  <label>シード値<input id="seed" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" required value="4219"></label>
+  <label>シード値（抽選番号）<input id="seed" inputmode="numeric" pattern="[0-9]{1,10}" maxlength="10" required value="4219"></label>
   <button type="submit">この条件で抽選</button><button id="next" type="button" class="primary">再抽選</button>
  </form>
  <p id="seedMsg" role="alert" class="status"></p>
- <div class="row bar"><h2 id="brief"></h2><span class="dim" id="counts"></span></div>
+ <h2 class="bar" id="brief"></h2>
  <div class="grid">
   <article class="a"><div class="row"><span class="tag">断片 A</span><button id="swap0">A を入れ替える</button></div>
-   <h3 id="pair0"></h3><p id="rel0" class="relation"></p><p class="action" id="act0"></p></article>
+   <h3 id="pair0"></h3><p id="rel0" class="relation"></p></article>
 <article class="b"><div class="row"><span class="tag">断片 B</span><button id="swap1">B を入れ替える</button></div>
-   <h3 id="pair1"></h3><p id="rel1" class="relation"></p><p class="action" id="act1"></p></article>
+   <h3 id="pair1"></h3><p id="rel1" class="relation"></p></article>
  </div>
  <section class="result" aria-label="比較条件">
-  <div class="row"><span class="eyebrow">内蔵例文　/　未検証の仮説</span>
+  <div class="row"><span class="eyebrow">未検証の仮説</span>
    <div class="line" id="arms"><button data-arm="0">基準</button><button data-arm="1">A だけ</button><button data-arm="2">B だけ</button><button data-arm="3">A ＋ B</button></div>
   </div>
   <h2 id="idea" aria-live="polite"></h2><p id="test"></p><small id="contrast"></small>
@@ -118,15 +113,13 @@ li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 1
   <p id="plan"></p><p>両方を使った案を、片方ずつの案とも比べます。どちらよりもよく見えても、二つの効果が単に足し合わさった可能性があります。事前に尺度を決め、繰り返しのばらつきも確認してください。</p>
   <p class="dim">ここで比較するのは提案した操作の効果です。二つの断片が発案を促したかを調べる実験は別に必要です。</p>
  </details>
- <div class="row save"><span class="dim">内蔵の例を使ったルール式です。AIの推論や実測は行いません。</span><button id="save">この案を保存 ↓ JSON</button></div>
+ <div class="row save"><button id="save">この案を保存 ↓ JSON</button></div>
 </section>
 <section id="ai" hidden>
- <div class="hint">このページはAIと通信しません。指示をコピーして、お好きなAIとの新しい会話に貼り付けてください。外部に渡してよい内容だけを使ってください。</div>
  <div class="panel">
   <h3><span class="num">01</span>お題から断片を集める</h3>
-  <p>AIに二つの分野とその接点を自由に選んでもらいます。自分のお題にも書き換えられます。</p>
-  <div class="controls"><label class="grow">お題<input id="custom" maxlength="180"></label><button id="draw">お題を抽選</button></div>
-  <label>最初のAIに渡す指示<textarea readonly rows="5" id="prompt1"></textarea></label>
+  <div class="controls"><label class="grow">お題（外部AIに渡せる内容）<input id="custom" maxlength="180"></label><button id="draw">お題を抽選</button></div>
+  <label>外部AIに渡す指示<textarea readonly rows="5" id="prompt1"></textarea></label>
   <button data-copy="prompt1">指示をコピー</button><span class="dim" role="status" id="prompt1Msg"></span>
   <p><label>AIの返答を貼り付ける<textarea rows="5" id="raw" maxlength="50000" placeholder="分野1｜分野2｜両者に共通する仕組み&#10;1行につき1件。2件以上を使います。"></textarea></label></p>
   <button id="reduce" class="primary">重複を除いて次へ →</button>
@@ -134,15 +127,15 @@ li{margin:8px 0}ol{padding-left:24px}.hint{background:var(--mint);padding:14px 1
  </div>
  <div class="panel" hidden id="second">
   <h3><span class="num">02</span>複数の断片から仮説を作る</h3>
-  <p id="summary"></p><p>下の内容を確認し、別の会話に貼り付けます。同じAIでも試せます。</p>
-  <label>次のAIに渡す指示<textarea readonly id="prompt2" rows="9"></textarea></label>
+  <p id="summary"></p>
+  <label>新しい会話に貼り付ける指示<textarea readonly id="prompt2" rows="9"></textarea></label>
   <button data-copy="prompt2">指示をコピー</button><span class="dim" role="status" id="prompt2Msg"></span>
   <p><label>仮説を貼り付ける<textarea id="answer" rows="6" maxlength="50000" placeholder="AIが提案した効果や出典は、採用前に確かめてください。"></textarea></label></p>
   <button id="saveAI">お題・断片・仮説を保存 ↓ JSON</button><p id="saveMsg" class="status" role="status"></p>
  </div>
 </section>
 </main>
-<footer><span>© 2026 RNA4219　/　Creative Hallucinations Lite 1.0</span><span>ローカル処理のみ · 自動送信なし</span>
+<footer><span>© 2026 RNA4219　/　Creative Hallucinations 1.0</span>
 <details class="license" id="terms"><summary>利用条件　MIT + NO CLAUDE（MITNC-1.0）</summary><pre id="license">MIT + NO CLAUDE License (MITNC-1.0)
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
@@ -349,14 +342,13 @@ let run,arm=3,batch=null;
 function render(){
  const view=describe(run,arm);
  say('brief',view.topic);
- say('counts','シード '+run.seed+'　·　32回抽選 → '+run.deck.length+' 種類の仕組み');
  view.fragments.forEach((f,i)=>{
-  say('pair'+i,f.pair.join(' × '));say('rel'+i,f.relation);say('act'+i,'このお題なら、'+f.action+'。');
+  say('pair'+i,f.pair.join(' × '));say('rel'+i,f.relation);
  });
  for(const b of $('arms').querySelectorAll('button')) b.setAttribute('aria-pressed',String(+b.dataset.arm===arm));
  say('idea',view.sentence);
  say('test',view.prediction);
- say('contrast',arm?'基準は「'+view.baseline+'」。差がないか、増えた場合は予想を見直します。':'ここには A と B の操作を加えません。');
+ say('contrast',arm?'基準：'+view.baseline+'。':'');
  const a=view.fragments[0];
  say('wrong','断片 A に「'+a.wrong+'」を足してみます。');
  say('fix','訂正すると、'+a.correction);
@@ -426,7 +418,7 @@ $('reduce').onclick=()=>{
  if($('answer').value.trim() && next!==lastPrompt && !confirm('前の仮説を消して新しい指示を作ります。続けますか？'))return;
  if(next!==lastPrompt)$('answer').value='';
  lastPrompt=next;batch=result;
- $('prompt2').value=next;say('summary',info+' 分野の順序を入れ替えただけの重複も除きました。');
+ $('prompt2').value=next;say('summary',info);
  $('second').hidden=false;$('prompt2').focus();
 };
 let lastPrompt='';
