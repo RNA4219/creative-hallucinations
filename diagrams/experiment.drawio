@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 RNA4219. SPDX-License-Identifier: LicenseRef-MITNC-1.0. See LICENSE. -->
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="experiment" name="論文｜実験5">
+    <mxGraphModel dx="1120" dy="882" grid="1" gridSize="8" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="882" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="item-1" value="" style="ellipse;strokeColor=none;html=0;fillColor=#006C60;" parent="1" vertex="1">
+          <mxGeometry x="32" y="40" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="item-2" value="" style="ellipse;strokeColor=none;html=0;fillColor=#C45926;" parent="1" vertex="1">
+          <mxGeometry x="47" y="40" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="item-3" value="誤りを残すと、試せる予測は増えるか" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=32;fontStyle=1;fontColor=#12373B;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="88" y="23" width="736" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="item-4" value="実験 5　 /　表 9・12" style="text;html=0;align=right;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=18;fontStyle=1;fontColor=#006C60;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="828" y="29" width="260" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="item-5" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#12373B;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="32" y="96" width="1056" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="item-6" value="01" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=1;fontColor=#006C60;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="133" width="154" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="item-7" value="類推の生成" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=23;fontStyle=1;fontColor=#12373B;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="163" width="174" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="wordnet" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F6F8F7;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="206" y="126" width="252" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="item-8" value="WordNet 3.0" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=22;fontStyle=1;fontColor=#12373B;spacing=0;" parent="wordnet" vertex="1">
+          <mxGeometry x="6" y="12.0" width="240" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="item-9" value="名詞 3,758 語から&#10;12 語ずつ 48 回抽選" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=18;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="wordnet" vertex="1">
+          <mxGeometry x="6" y="49.0" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="sigma" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#DCF3E9;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="498" y="126" width="252" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="item-10" value="Sigma" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=22;fontStyle=1;fontColor=#006C60;spacing=0;" parent="sigma" vertex="1">
+          <mxGeometry x="6" y="12.0" width="240" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="item-11" value="1 語につき 4 本の類推&#10;計 2,304 本を生成" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=18;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="sigma" vertex="1">
+          <mxGeometry x="6" y="49.0" width="240" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="fragments" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#F1F9F5;strokeColor=#A0CFC0;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="790" y="126" width="298" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="item-12" value="576 本を採用" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=22;fontStyle=1;fontColor=#006C60;spacing=0;" parent="fragments" vertex="1">
+          <mxGeometry x="6" y="12.0" width="286" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="item-13" value="長さ・反復・重複を点検し&#10;各語から 1 本を選別" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=18;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="fragments" vertex="1">
+          <mxGeometry x="6" y="49.0" width="286" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="link-14" style="edgeStyle=none;rounded=1;arcSize=10;html=0;endArrow=block;endFill=1;endSize=4;strokeColor=#0C7B69;strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="wordnet" target="sigma">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-15" style="edgeStyle=none;rounded=1;arcSize=10;html=0;endArrow=block;endFill=1;endSize=4;strokeColor=#0C7B69;strokeWidth=2.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sigma" target="fragments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-16" value="02" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=1;fontColor=#006C60;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="284" width="154" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="item-17" value="条件の設定" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=23;fontStyle=1;fontColor=#12373B;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="314" width="174" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="item-18" value="12 命題 × 8 断片&#10;96 組 × 6 条件" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="361" width="166" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="conditions" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C6D9D4;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="206" y="282" width="882" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="item-19" value="第1断片（12命題）" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=1;fontColor=#12373B;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="2" y="5" width="298" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="item-20" value="第2断片の説明あり" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=1;fontColor=#12373B;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="304" y="5" width="286" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="item-21" value="第2断片は名前だけ" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=1;fontColor=#12373B;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="594" y="5" width="286" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="item-22" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FBE4D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="conditions" vertex="1">
+          <mxGeometry x="303" y="52" width="288" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="item-23" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#C6D9D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="conditions" vertex="1">
+          <mxGeometry x="0" y="52" width="882" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-24" value="誤りを含む原文" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=0;fontColor=#12373B;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="26" y="55" width="270" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-25" value="E1" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=23;fontStyle=1;fontColor=#A8441B;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="302" y="55" width="290" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-26" value="E0" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=21;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="592" y="55" width="290" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-27" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#DCF3E9;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="conditions" vertex="1">
+          <mxGeometry x="303" y="106" width="288" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="item-28" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#C6D9D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="conditions" vertex="1">
+          <mxGeometry x="0" y="106" width="882" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-29" value="訂正文" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=0;fontColor=#12373B;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="26" y="109" width="270" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-30" value="C1" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=23;fontStyle=1;fontColor=#006C60;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="302" y="109" width="290" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-31" value="C0" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=21;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="592" y="109" width="290" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-32" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#C6D9D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="conditions" vertex="1">
+          <mxGeometry x="0" y="160" width="882" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-33" value="名前だけ" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=0;fontColor=#12373B;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="26" y="163" width="270" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-34" value="N1" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=23;fontStyle=1;fontColor=#405D5E;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="302" y="163" width="290" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-35" value="N0" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=21;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="conditions" vertex="1">
+          <mxGeometry x="592" y="163" width="290" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="item-36" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#C6D9D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="conditions" vertex="1">
+          <mxGeometry x="302" y="0" width="1" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="item-37" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#C6D9D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="conditions" vertex="1">
+          <mxGeometry x="592" y="0" width="1" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="link-38" style="edgeStyle=none;rounded=1;arcSize=10;html=0;endArrow=block;endFill=1;endSize=4;strokeColor=#0C7B69;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8310657596371882;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="fragments" target="conditions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-39" value="03" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=1;fontColor=#006C60;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="543" width="154" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="item-40" value="仮説の生成" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=23;fontStyle=1;fontColor=#12373B;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="573" width="174" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="hypotheses" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#12373B;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="206" y="538" width="882" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="item-41" value="Hy4.1" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=28;fontStyle=1;fontColor=#FFFFFF;spacing=0;" parent="hypotheses" vertex="1">
+          <mxGeometry x="16" y="22" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="item-42" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#58807D;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="hypotheses" vertex="1">
+          <mxGeometry x="220" y="19" width="1" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="item-43" value="同じ組の 6 条件に同じシードを使い、&#10;条件ごとに履歴を引き継がずに仮説を生成" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=20;fontStyle=0;fontColor=#FFFFFF;spacing=0;" parent="hypotheses" vertex="1">
+          <mxGeometry x="250" y="11" width="612" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="link-44" style="edgeStyle=none;rounded=1;arcSize=10;html=0;endArrow=block;endFill=1;endSize=4;strokeColor=#0C7B69;strokeWidth=2.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="conditions" target="hypotheses">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-45" value="04" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=19;fontStyle=1;fontColor=#006C60;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="703" width="154" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="item-46" value="独立判定" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=23;fontStyle=1;fontColor=#12373B;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="733" width="174" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="item-47" value="条件名とシードを&#10;伏せて判定" style="text;html=0;align=left;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontStyle=0;fontColor=#405D5E;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="32" y="780" width="166" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="item-48" value="誤りを直しても試せる予測を数える" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=18;fontStyle=1;fontColor=#405D5E;spacing=0;" parent="1" vertex="1">
+          <mxGeometry x="206" y="648" width="882" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="qwen" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C6D9D4;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="206" y="706" width="424" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="item-49" value="Qwen4-35B-A3B" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=21;fontStyle=1;fontColor=#12373B;spacing=0;" parent="qwen" vertex="1">
+          <mxGeometry x="4" y="4" width="416" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="item-50" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#C6D9D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="qwen" vertex="1">
+          <mxGeometry x="18" y="51" width="388" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-51" value="E1　原文" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontStyle=1;fontColor=#A8441B;spacing=0;" parent="qwen" vertex="1">
+          <mxGeometry x="4" y="56" width="206" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="item-52" value="29 / 96" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=28;fontStyle=1;fontColor=#A8441B;spacing=0;" parent="qwen" vertex="1">
+          <mxGeometry x="4" y="85" width="206" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="item-53" value="C1　訂正" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontStyle=1;fontColor=#006C60;spacing=0;" parent="qwen" vertex="1">
+          <mxGeometry x="214" y="56" width="206" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="item-54" value="36 / 96" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=28;fontStyle=1;fontColor=#006C60;spacing=0;" parent="qwen" vertex="1">
+          <mxGeometry x="214" y="85" width="206" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="link-55" style="edgeStyle=none;rounded=1;arcSize=10;html=0;endArrow=block;endFill=1;endSize=4;strokeColor=#0C7B69;strokeWidth=2.5;exitX=0.24036281179138322;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hypotheses" target="qwen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="nemotron" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C6D9D4;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="1" vertex="1">
+          <mxGeometry x="664" y="706" width="424" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="item-56" value="Nemotron-3.5-Bolt-E4B" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=21;fontStyle=1;fontColor=#12373B;spacing=0;" parent="nemotron" vertex="1">
+          <mxGeometry x="4" y="4" width="416" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="item-57" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#C6D9D4;strokeColor=none;strokeWidth=1.5;collapsible=0;recursiveResize=1;" parent="nemotron" vertex="1">
+          <mxGeometry x="18" y="51" width="388" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="item-58" value="E1　原文" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontStyle=1;fontColor=#A8441B;spacing=0;" parent="nemotron" vertex="1">
+          <mxGeometry x="4" y="56" width="206" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="item-59" value="0 / 96" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=28;fontStyle=1;fontColor=#A8441B;spacing=0;" parent="nemotron" vertex="1">
+          <mxGeometry x="4" y="85" width="206" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="item-60" value="C1　訂正" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=17;fontStyle=1;fontColor=#006C60;spacing=0;" parent="nemotron" vertex="1">
+          <mxGeometry x="214" y="56" width="206" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="item-61" value="0 / 96" style="text;html=0;align=center;verticalAlign=middle;resizable=1;whiteSpace=nowrap;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK JP;fontSize=28;fontStyle=1;fontColor=#006C60;spacing=0;" parent="nemotron" vertex="1">
+          <mxGeometry x="214" y="85" width="206" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="link-62" style="edgeStyle=none;rounded=1;arcSize=10;html=0;endArrow=block;endFill=1;endSize=4;strokeColor=#0C7B69;strokeWidth=2.5;exitX=0.7596371882086168;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hypotheses" target="nemotron">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

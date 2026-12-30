@@ -34,26 +34,14 @@ AIの説明に誤りが見つかったとき、その説明は丸ごと捨てる
 
 **実験5**で櫛と配管の案が生まれた経路を示します。Sigma が作った類推のどの部分を Hy4.1 に読ませるかを変え、出てきた仮説を別の二つのモデルが独立に判定します。
 
-```mermaid
-flowchart TD
-  subgraph source["類推の生成と選別（第2節）"]
-    words["WordNet の名詞 3,758 語"] -->|12語ずつ48回抽選| sigma["Sigma が類推を生成"]
-    sigma -->|1語4本、計2,304本| filter["長さ・反復・重複を点検"]
-    filter -->|各語から1本| pool["576本の断片を保存"]
-  end
-  pool --> target["誤りを含む12命題"]
-  pool --> partner["相手となる8断片"]
-  target -->|原文・訂正文・名前だけ| arms["96組に各6条件を設定"]
-  partner -->|説明あり・名前だけ| arms
-  arms -->|組内で同じシード| hy["Hy4.1 が仮説を生成"]
-  hy --> blind["条件名とシードを伏せる"]
-  blind --> q["Qwen4-35B-A3B"]
-  blind --> n["Nemotron-3.5-Bolt-E4B"]
-  q --> result["モデル別に出現率を比較"]
-  n --> result
-```
+![Sigma の類推から96組の入力を作り、6条件で Hy4.1 が生成した仮説を Qwen4 と Nemotron が独立に判定する流れ](diagrams/experiment.png)
+
+[実験5の図をダウンロード（draw.io）](https://github.com/RNA4219/creative-hallucinations-lite/raw/refs/heads/main/diagrams/experiment.drawio)
 
 櫛の例では、配管の説明を固定して櫛の材質に関する誤りだけを直すのが **E1 と C1** の比較です。**N0** では「櫛・フォーク・管・配管」にあたる英単語だけを残します。
+
+<details>
+<summary>6条件を表で見る</summary>
 
 | 第1断片 | 第2断片の説明あり | 第2断片は名前だけ |
 | --- | --- | --- |
@@ -61,28 +49,17 @@ flowchart TD
 | 訂正文 | C1 | C0 |
 | 名前だけ | N1 | N0 |
 
+</details>
+
 判定対象は、誤りを直しても操作・比較相手・観測量・変化の方向がそろう予測です。どちらのモデルも予測の判定精度が事前の基準に届かなかったため、件数は探索的な結果として扱います（[論文](paper.md) の表9・表12、付録J・K）。
 
 ## 発想ミキサーのアーキテクチャ
 
 GitHub Pages が配信する [index.html](index.html) に、解説のための画面、例文、処理用の JavaScript が入っています。図の点線は、利用者が指示文と返答を手動でコピーする手順です。
 
-```mermaid
-flowchart TD
-  subgraph local["ブラウザ内の処理"]
-    menu{"使い方を選ぶ"}
-    menu -->|内蔵例文| draw["断片 A・B を抽選"]
-    draw --> compare["4条件を比較"]
-    menu -->|外部AI| first["お題から指示文を作成"]
-    rows["形式外の行と重複を除去"] --> next["断片から指示文を作成"]
-    compare --> save["JSON を端末に保存"]
-    answer["仮説を確認・編集"] --> save
-  end
-  first -. 指示文 .-> ai1["外部AIで断片を作成"]
-  ai1 -. 断片 .-> rows
-  next -. 指示文 .-> ai2["外部AIで仮説を作成"]
-  ai2 -. 仮説 .-> answer
-```
+![内蔵例文を比較する経路と、外部AIに指示文をコピーして仮説を受け取る経路。どちらも端末にJSONで保存できる](diagrams/mixer.png)
+
+[発想ミキサーの図をダウンロード（draw.io）](https://github.com/RNA4219/creative-hallucinations-lite/raw/refs/heads/main/diagrams/mixer.drawio)
 
 - **内蔵例文**では、`sample` が二つの仕組みを選び、`describe` が「基準」「A だけ」「B だけ」「A ＋ B」の各条件で試す操作と予測を組み立てます。初期設定のシード値 `4219` では、図書室の返却方法を比べられます。
 - **外部AI**では、`firstPrompt` が断片を集める指示を作ります。`parseRows` が「分野1｜分野2｜共通する仕組み」の3列を読み取り、分野の順序が逆でも同じ仕組みなら1件にまとめます。2〜64件を採用すると、`nextPrompt` が仮説を求める指示を作ります。
