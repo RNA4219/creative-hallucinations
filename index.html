@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="author" content="RNA4219">
 <title>発想ミキサー｜Creative Hallucinations</title>
-<meta name="description" content="二つの工夫を組み合わせた案と、一つずつ使った案を比べられます。内蔵例文で試すか、外部AIに渡す指示文を作成できます。">
+<meta name="description" content="AIの嘘は、自由な想像である。誤りを訂正しても、どんな着想が残るだろうか。論文『ハルシネーションの創造的利用』の解説教材。内蔵例文で案を比べたり、外部AIに渡す指示文を作ったりできます。">
 <style>
 :root{--ink:#122f34;--sea:#006b60;--hot:#ab4623;--rule:#c6d1c9;--page:#f6f5ed;--mint:#dcefe5;--peach:#fae5d5;--paper:#fffefa;--muted:#4e655f}
 *{box-sizing:border-box}
@@ -20,7 +20,16 @@ header{border-bottom:1px solid var(--ink)}
 a{color:var(--sea);text-underline-offset:4px}
 .hero{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:30px 0 20px}
 .hero svg{width:28%;max-width:268px;flex:none}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5.6vw,66px);letter-spacing:-.048em;line-height:1.24;margin:6px 0 14px}
+h1,h2,h3,p{margin:0}
+.mixer{color:var(--sea);font-size:18px;font-weight:700;letter-spacing:.06em}
+h1{font-size:clamp(28px,4vw,54px);letter-spacing:-.04em;line-height:1.3;margin:10px 0 18px}
+h1 span{display:inline-block;color:var(--sea)}
+.lead{font-size:clamp(15px,1.3vw,17px);line-height:1.9}
+.question{font-size:clamp(16px,1.5vw,20px);font-weight:700;margin-top:16px}
+.study{border-top:1px solid var(--rule);padding-top:22px;margin-top:32px}
+.study h2{font-size:18px}
+.study p{margin:10px 0;max-width:52em}
+.study .line{gap:8px 22px;font-size:14px;font-weight:600}
 h2{font-size:clamp(20px,2.5vw,27px);line-height:1.46;letter-spacing:-.015em}
 h3{font-size:18px;line-height:1.5}
 .eyebrow{color:var(--sea)}.dim,small{color:var(--muted);font-size:13px}
@@ -62,7 +71,10 @@ textarea[readonly]{background:#f1f5ef}
 @media(max-width:680px){
  .grid{grid-template-columns:1fr;gap:12px} .hero svg{display:none}
  header,footer{font-size:12px;padding:15px 0}.brand{font-size:10px}.hero{padding:23px 0 12px}
- body{font-size:14px}nav{gap:18px}article,.panel,.result{padding:16px 18px}
+ h1{font-size:clamp(28px,8.5vw,42px)}h1 span{display:block}
+ .mixer{font-size:16px}.question span{display:block}
+ .study h2{font-size:16px}.study .row{gap:4px}
+ body{font-size:14px}nav{gap:10px}article,.panel,.result{padding:16px 18px}
  label.grow{flex-basis:100%}.controls{gap:9px}#seed{width:126px}
  input,textarea,label input,label select{font-size:16px}.controls button{padding:9px 11px}
  .result .row{align-items:start}.row{gap:8px}article h3{font-size:20px}
@@ -73,8 +85,12 @@ textarea[readonly]{background:#f1f5ef}
 <header><div class="brand"><span class="mark"></span>CREATIVE HALLUCINATIONS</div><a href="#terms">RNA4219 · MITNC</a></header>
 <main>
 <div class="hero">
- <div><h1>発想ミキサー</h1>
- <p>二つの工夫を組み合わせると、何が変わる？</p></div>
+ <div>
+  <p class="mixer">発想ミキサー</p>
+  <h1>AIの嘘は、<span>自由な想像である。</span></h1>
+  <p class="lead">人がまだ存在しないものを思い描くとき、私たちはそこに創造性を見いだす。<br>では、AIが事実と異なることを語ったとき、その着想まで捨てる必要があるだろうか。</p>
+  <p class="question">誤りを訂正しても、着想は残る。<span>その着想から、何が生まれるか。</span></p>
+ </div>
  <svg viewBox="0 0 260 142" aria-hidden="true" fill="none">
  <g stroke="#b6c7bd" stroke-dasharray="2 5"><path d="M0 71h260M130 0v142M19 20l222 102M19 122L241 20"/></g>
  <g stroke-width="1.8"><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(-21 130 71)" stroke="#006b60"/><ellipse cx="130" cy="71" rx="121" ry="37" transform="rotate(21 130 71)" stroke="#c15a2a"/></g>
@@ -83,7 +99,7 @@ textarea[readonly]{background:#f1f5ef}
  </svg>
 </div>
 <noscript>このツールを動かすにはブラウザのJavaScriptを有効にしてください。</noscript>
-<nav aria-label="教材の使い方"><button id="toyTab" aria-pressed="false" aria-controls="toy">内蔵例文を選ぶ</button><button id="aiTab" aria-pressed="false" aria-controls="ai">外部AI用の指示文を作る</button></nav>
+<nav aria-label="教材の使い方"><button id="toyTab" aria-pressed="false" aria-controls="toy">内蔵例文で試す</button><button id="aiTab" aria-pressed="false" aria-controls="ai">外部AIで発想する</button></nav>
 <section id="toy" hidden>
  <form id="settings" class="controls">
   <label class="grow">お題<select id="topic"><option value="auto">自動で選ぶ</option></select></label>
@@ -116,6 +132,7 @@ textarea[readonly]{background:#f1f5ef}
  <div class="row save"><button id="save">この案を保存 ↓ JSON</button></div>
 </section>
 <section id="ai" hidden>
+ <p>このページで作った指示文を外部AIに貼り付け、返答をこちらにコピーして使います。</p>
  <div class="panel">
   <h3><span class="num">01</span>お題から断片を集める</h3>
   <div class="controls"><label class="grow">お題（外部AIに渡せる内容）<input id="custom" maxlength="180"></label><button id="draw">お題を抽選</button></div>
@@ -134,6 +151,15 @@ textarea[readonly]{background:#f1f5ef}
   <button id="saveAI">お題・断片・仮説を保存 ↓ JSON</button><p id="saveMsg" class="status" role="status"></p>
  </div>
 </section>
+<aside class="study" aria-labelledby="studyTitle">
+ <div class="row">
+  <h2 id="studyTitle">論文「ハルシネーションの創造的利用」</h2>
+  <small>RNA4219（2026）　査読前の公開版 1.0</small>
+ </div>
+ <p>「AIの嘘」は、AIが事実と異なる説明を生成することを指す比喩です。論文では、櫛の材質に関する誤りを訂正しても、櫛の歯の並びを配管に応用する着想が残る例を紹介します。</p>
+ <p>では、誤りがあったからこそ、着想が生まれやすくなったのでしょうか。今回の実験では、誤りを残すことで検証可能な予測が増えるとは確認できませんでした。</p>
+ <div class="line"><a href="paper.pdf">論文を読む（PDF）</a><a href="https://github.com/RNA4219/creative-hallucinations">研究概要と再集計データ（GitHub）</a></div>
+</aside>
 </main>
 <footer><span>© 2026 RNA4219　/　Creative Hallucinations 1.0</span>
 <details class="license" id="terms"><summary>利用条件　MIT + NO CLAUDE（MITNC-1.0）</summary><pre id="license">MIT + NO CLAUDE License (MITNC-1.0)
